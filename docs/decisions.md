@@ -236,3 +236,15 @@ Ce document consigne les décisions méthodologiques formelles actées pour le p
      - Pourcentage de biais volumique : $\text{PBIAS} = 100 \times \frac{\sum (s - o)}{\sum o} = 100 \times (\beta - 1)$ (en %).
   2. **Référence Open-Loop de P1** : L'Open-Loop corrigée de P1 (`OPL_2016_2020_corrigee`, routage HyMAP2 initialisé avec l'état hydraulique corrigé `LIS_RST_HYMAP2_router_201812312345`) est formellement ajoutée comme référence dans l'ensemble des tableaux de débits (`phase4_decision16_streamflow_kge.csv` et rapport synthétique).
   3. **Périmètre d'application** : Cet amendement concerne exclusivement les diagnostics de caractérisation non éliminatoires ; les critères formels de qualification C1, C2 et C3 restent strictement inchangés.
+
+---
+
+## Décision 16 — analyse post hoc de C3 (non décisionnelle)
+- **Hypothèse** : L'élévation des débits commune à tous les runs DA (y compris DA-NoCDF, qui retire 76 mm) vient du ruissellement moyen de l'ensemble perturbé, pas des observations.
+- **Expérience** : `ENS_OL_2019`, 20 membres, mêmes perturbations GMAO et même graine, départ du restart `ENS_OL_2018Q4` (`LIS_RST_NOAHMP401_201901010000.d01.nc`), sans assimilation, du 2019-01-01 au 2020-01-01, dans un répertoire `run/` isolé, puis HyMAP avec la même chaîne et le même restart HyMAP que les DA (`LIS_RST_HYMAP2_router_201812312345.d01.nc`).
+- **Grandeurs rapportées (pour chaque station du Bouregreg : `b_l_chafia`, `b_s_jabeur`, `b_a_loudah`)** :
+  - KGE, r, alpha, beta et PBIAS pour OL P1, ENS_OL_2019 et les 3 DA (`DA-NoCDF`, `DA-CDF-train`, `DA-V2`) ;
+  - Part expliquée par l'ensemble :
+    $$\text{Part expliquée} = \frac{\beta_{\text{ENSOL}} - \beta_{\text{OLP1}}}{\beta_{\text{DA}} - \beta_{\text{OLP1}}}$$
+    pour chaque run DA.
+- **Portée et statut** : Analyse post hoc de compréhension physique. **Le verdict de la Décision 16 ne change pas** (le verdict C3 non validé et le rejet de l'extension 2016–2020 restent définitifs).
