@@ -228,3 +228,11 @@ Ce document consigne les décisions méthodologiques formelles actées pour le p
   6. **Corrélation de l'humidité racinaire (couches 2–3) avec ASCAT SWI $T=20$** : évaluation de la dynamique temporelle du stock racinaire simulé contre l'indice satellitaire indépendant Soil Water Index d'ASCAT ($T=20\text{ jours}$) sur les mailles naturelles non irriguées ;
   7. **Évaluation du Sebou en KGE mensuel par station** : calcul du KGE au pas mensuel sur les stations disposant de données en 2019 (`ain_timedrine`, `azzaba`, `dar_el_hamra`, `pont_ait_aissa`, ainsi que `ait_khabbach` et `pont_de_mdez` sur leurs 8 mois observés), rapporté à titre purement indicatif en raison de la faible taille d'échantillon ($N \le 12$) ;
   8. Découpage saisonnier systématique (DJF, MAM, JJA, SON) et analyse sur la période février–décembre 2019 seule pour l'ensemble de ces grandeurs.
+- **Amendement aux diagnostics hydrologiques (ratifié avant le lancement de l'évaluation)** :
+  1. **Décomposition analytique du KGE** : Les KGE journaliers de l'année 2019 obtenus dans P1 aux stations du Bouregreg (`b_l_chafia`, `b_s_jabeur`, `b_a_loudah`) étant très négatifs (respectivement -8,95, -1,87 et -18,74 sous DA-NoCDF ; -3,25, -0,79 et -18,38 sous DA-CDF), le score KGE agrégé masque l'origine exacte des écarts. Sont donc rapportées pour chaque station du Bouregreg et chaque simulation les composantes canoniques du KGE :
+     - Corrélation temporelle : $r = \text{corr}(s, o)$ ;
+     - Ratio de variabilité : $\alpha = \sigma_s / \sigma_o$ ;
+     - Ratio de débit moyen : $\beta = \mu_s / \mu_o$ ;
+     - Pourcentage de biais volumique : $\text{PBIAS} = 100 \times \frac{\sum (s - o)}{\sum o} = 100 \times (\beta - 1)$ (en %).
+  2. **Référence Open-Loop de P1** : L'Open-Loop corrigée de P1 (`OPL_2016_2020_corrigee`, routage HyMAP2 initialisé avec l'état hydraulique corrigé `LIS_RST_HYMAP2_router_201812312345`) est formellement ajoutée comme référence dans l'ensemble des tableaux de débits (`phase4_decision16_streamflow_kge.csv` et rapport synthétique).
+  3. **Périmètre d'application** : Cet amendement concerne exclusivement les diagnostics de caractérisation non éliminatoires ; les critères formels de qualification C1, C2 et C3 restent strictement inchangés.

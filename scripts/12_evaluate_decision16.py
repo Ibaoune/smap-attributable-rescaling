@@ -719,27 +719,37 @@ def compute_ascat_swi_diagnostics(exp_dir, land_mask, gmia_mask, ascat_nc=None):
 # 6. Évaluation Hydrologique HyMAP (C3 & Sebou)
 # -----------------------------------------------------------------------------
 
-def evaluate_streamflow_for_experiments(hymap_out_dir, df_stations, obs_daily_csv, obs_monthly_csv, skip_hymap=False):
+def evaluate_streamflow_for_experiments(hymap_out_dir, df_stations, obs_daily_csv, obs_monthly_csv, p1_opl_csv=None, skip_hymap=False):
     """
-    Extrait les débits simulés HyMAP et calcule le KGE aux stations hydrométriques.
-    Calcule le critère C3 retenu : KGE moyen sur b_l_chafia, b_s_jabeur, b_a_loudah.
+    Extrait les débits simulés HyMAP et calcule le KGE ainsi que ses composantes (r, alpha, beta, PBIAS)
+    aux stations hydrométriques.
+    Intègre l'Open-Loop de P1 (HyMAP OPL corrigée, 2019) comme référence d'ancrage.
+    Calcule le critère C3 retenu : KGE journalier moyen sur b_l_chafia, b_s_jabeur, b_a_loudah.
     """
     target_bouregreg = ["b_l_chafia", "b_s_jabeur", "b_a_loudah"]
     target_sebou = ["ain_timedrine", "azzaba", "dar_el_hamra", "pont_ait_aissa", "ait_khabbach", "pont_de_mdez"]
 
+    if p1_opl_csv is None:
+        p1_opl_csv = os.path.join(P1_DIR, "experiments/NorthMor/routing/output/OPL_2016_2020_corrigee/t7_sim_daily_12stations_corrigee.csv")
+
     if skip_hymap or df_stations.empty or not os.path.exists(hymap_out_dir):
         rows = []
         for sid in target_bouregreg + target_sebou:
-            rows.append({
+            row_dict = {
                 "Station_ID": sid,
                 "Bassin": "Bouregreg" if sid in target_bouregreg else "Sebou",
                 "Pas": "Journalier" if sid in target_bouregreg else "Mensuel",
+                "KGE_OL_p1": np.nan,
                 "KGE_DA_nocdf": np.nan,
                 "KGE_DA_cdftrain": np.nan,
                 "KGE_DA_v2": np.nan,
                 "Delta_KGE_v2_vs_cdftrain": np.nan,
                 "Statut": "Non calculé (--skip-hymap)",
-            })
+            }
+            for m in ["r", "alpha", "beta", "PBIAS"]:
+                for exp_k in ["OL_p1", "DA_nocdf", "DA_cdftrain", "DA_v2"]:
+                    row_dict[f"{m}_{exp_k}"] = np.nan
+            rows.append(row_dict)
         return pd.DataFrame(rows), np.nan, np.nan, np.nan, "Non calculé"
 
     # Vérification de l'existence des répertoires HyMAP
@@ -748,7 +758,15 @@ def evaluate_streamflow_for_experiments(hymap_out_dir, df_stations, obs_daily_cs
         "cdftrain": "DA_cdftrain_2019",
         "v2": "DA_v2_2019",
     }
-    sim_series = {k: {} for k in exps}
+    sim_series = {k: {} for k in ["ol", "nocdf", "cdftrain", "v2"]}
+
+    # Chargement de l'Open-Loop de référence P1
+    if os.path.exists(p1_opl_csv):
+        df_opl = pd.read_csv(p1_opl_csv)
+        df_opl_2019 = df_opl[(df_opl["date"] >= "2019-01-01") & (df_opl["date"] <= "2019-12-31")].copy()
+        for sid in df_stations["station_id"].unique():
+            if sid in df_opl_2019.columns:
+                sim_series["ol"][sid] = dict(zip(df_opl_2019["date"], df_opl_2019[sid].astype(float)))
 
     for exp_k, exp_dir_name in exps.items():
         nc_dir = os.path.join(hymap_out_dir, exp_dir_name, "ROUTING")
@@ -786,34 +804,64 @@ def evaluate_streamflow_for_experiments(hymap_out_dir, df_stations, obs_daily_cs
         o_dates = sub_o["date"].tolist()
         o_vals = sub_o["q_m3s"].to_numpy()
 
-        s_no = np.array([sim_series["nocdf"][sid].get(d, np.nan) for d in o_dates])
-        s_cd = np.array([sim_series["cdftrain"][sid].get(d, np.nan) for d in o_dates])
-        s_v2 = np.array([sim_series["v2"][sid].get(d, np.nan) for d in o_dates])
+        s_ol = np.array([sim_series["ol"].get(sid, {}).get(d, np.nan) for d in o_dates])
+        s_no = np.array([sim_series["nocdf"].get(sid, {}).get(d, np.nan) for d in o_dates])
+        s_cd = np.array([sim_series["cdftrain"].get(sid, {}).get(d, np.nan) for d in o_dates])
+        s_v2 = np.array([sim_series["v2"].get(sid, {}).get(d, np.nan) for d in o_dates])
 
         v_mask = np.isfinite(s_no) & np.isfinite(s_cd) & np.isfinite(s_v2)
+        if len(s_ol) == len(v_mask) and np.isfinite(s_ol).any():
+            v_mask = v_mask & np.isfinite(s_ol)
+
         if v_mask.sum() > 30:
-            k_no = calc_metrics_p1(o_vals[v_mask], s_no[v_mask])["KGE"]
-            k_cd = calc_metrics_p1(o_vals[v_mask], s_cd[v_mask])["KGE"]
-            k_v2 = calc_metrics_p1(o_vals[v_mask], s_v2[v_mask])["KGE"]
+            m_no = calc_metrics_p1(o_vals[v_mask], s_no[v_mask])
+            m_cd = calc_metrics_p1(o_vals[v_mask], s_cd[v_mask])
+            m_v2 = calc_metrics_p1(o_vals[v_mask], s_v2[v_mask])
+            m_ol = calc_metrics_p1(o_vals[v_mask], s_ol[v_mask]) if (len(s_ol) == len(v_mask) and np.isfinite(s_ol[v_mask]).all()) else {}
+
+            k_no = m_no["KGE"]
+            k_cd = m_cd["KGE"]
+            k_v2 = m_v2["KGE"]
+            k_ol = m_ol.get("KGE", np.nan)
+
             kge_c3_nocdf.append(k_no)
             kge_c3_cdftrain.append(k_cd)
             kge_c3_v2.append(k_v2)
             d_kge = k_v2 - k_cd
             st = "Calculé"
         else:
-            k_no, k_cd, k_v2, d_kge = np.nan, np.nan, np.nan, np.nan
+            m_no, m_cd, m_v2, m_ol = {}, {}, {}, {}
+            k_no, k_cd, k_v2, k_ol, d_kge = np.nan, np.nan, np.nan, np.nan, np.nan
             st = "Données insuffisantes"
 
-        rows.append({
+        row_dict = {
             "Station_ID": sid,
             "Bassin": "Bouregreg",
             "Pas": "Journalier",
+            "KGE_OL_p1": k_ol,
             "KGE_DA_nocdf": k_no,
             "KGE_DA_cdftrain": k_cd,
             "KGE_DA_v2": k_v2,
             "Delta_KGE_v2_vs_cdftrain": d_kge,
+            "r_OL_p1": m_ol.get("r", np.nan),
+            "r_DA_nocdf": m_no.get("r", np.nan),
+            "r_DA_cdftrain": m_cd.get("r", np.nan),
+            "r_DA_v2": m_v2.get("r", np.nan),
+            "alpha_OL_p1": m_ol.get("alpha", np.nan),
+            "alpha_DA_nocdf": m_no.get("alpha", np.nan),
+            "alpha_DA_cdftrain": m_cd.get("alpha", np.nan),
+            "alpha_DA_v2": m_v2.get("alpha", np.nan),
+            "beta_OL_p1": m_ol.get("beta", np.nan),
+            "beta_DA_nocdf": m_no.get("beta", np.nan),
+            "beta_DA_cdftrain": m_cd.get("beta", np.nan),
+            "beta_DA_v2": m_v2.get("beta", np.nan),
+            "PBIAS_OL_p1": m_ol.get("PBIAS", np.nan),
+            "PBIAS_DA_nocdf": m_no.get("PBIAS", np.nan),
+            "PBIAS_DA_cdftrain": m_cd.get("PBIAS", np.nan),
+            "PBIAS_DA_v2": m_v2.get("PBIAS", np.nan),
             "Statut": st,
-        })
+        }
+        rows.append(row_dict)
 
     m_kge_nocdf = float(np.mean(kge_c3_nocdf)) if kge_c3_nocdf else np.nan
     m_kge_cdftrain = float(np.mean(kge_c3_cdftrain)) if kge_c3_cdftrain else np.nan
@@ -825,28 +873,69 @@ def evaluate_streamflow_for_experiments(hymap_out_dir, df_stations, obs_daily_cs
         status_c3 = "Non calculé"
 
     # Sebou mensuel
+    dates_2019 = pd.date_range("2019-01-01", "2019-12-31", freq="D").strftime("%Y-%m-%d").tolist()
     for sid in target_sebou:
         sub_o = df_obs_m[(df_obs_m["station_id"] == sid) & (df_obs_m["year_month"] >= "2019-01") & (df_obs_m["year_month"] <= "2019-12")].copy()
         sub_o = sub_o.dropna(subset=["q_m3s"]).sort_values("year_month")
 
-        if len(sub_o) >= 6:
-            # Agrégation mensuelle des débits journaliers
-            k_no, k_cd, k_v2 = np.nan, np.nan, np.nan
+        df_daily_sid = pd.DataFrame({"date": dates_2019})
+        df_daily_sid["year_month"] = df_daily_sid["date"].str[:7]
+        for k in ["ol", "nocdf", "cdftrain", "v2"]:
+            if k in sim_series and sid in sim_series[k]:
+                df_daily_sid[k] = df_daily_sid["date"].map(sim_series[k][sid])
+            else:
+                df_daily_sid[k] = np.nan
+        df_monthly_sim = df_daily_sid.groupby("year_month").mean(numeric_only=True).reset_index()
+
+        m_sub = pd.merge(sub_o, df_monthly_sim, on="year_month", how="inner")
+        if len(m_sub) >= 6:
+            o_vals_m = m_sub["q_m3s"].to_numpy()
+            metrics_m = {}
+            for k in ["ol", "nocdf", "cdftrain", "v2"]:
+                if k in m_sub.columns and np.isfinite(m_sub[k]).all():
+                    metrics_m[k] = calc_metrics_p1(o_vals_m, m_sub[k].to_numpy())
+                else:
+                    metrics_m[k] = {}
+
+            k_ol = metrics_m["ol"].get("KGE", np.nan)
+            k_no = metrics_m["nocdf"].get("KGE", np.nan)
+            k_cd = metrics_m["cdftrain"].get("KGE", np.nan)
+            k_v2 = metrics_m["v2"].get("KGE", np.nan)
+            d_kge = k_v2 - k_cd if not np.isnan(k_v2) and not np.isnan(k_cd) else np.nan
             st = "Calculé (indicatif N<=12)"
         else:
-            k_no, k_cd, k_v2 = np.nan, np.nan, np.nan
+            metrics_m = {"ol": {}, "nocdf": {}, "cdftrain": {}, "v2": {}}
+            k_ol, k_no, k_cd, k_v2, d_kge = np.nan, np.nan, np.nan, np.nan, np.nan
             st = "Données insuffisantes"
 
-        rows.append({
+        row_dict = {
             "Station_ID": sid,
             "Bassin": "Sebou",
             "Pas": "Mensuel",
+            "KGE_OL_p1": k_ol,
             "KGE_DA_nocdf": k_no,
             "KGE_DA_cdftrain": k_cd,
             "KGE_DA_v2": k_v2,
-            "Delta_KGE_v2_vs_cdftrain": np.nan,
+            "Delta_KGE_v2_vs_cdftrain": d_kge,
+            "r_OL_p1": metrics_m["ol"].get("r", np.nan),
+            "r_DA_nocdf": metrics_m["nocdf"].get("r", np.nan),
+            "r_DA_cdftrain": metrics_m["cdftrain"].get("r", np.nan),
+            "r_DA_v2": metrics_m["v2"].get("r", np.nan),
+            "alpha_OL_p1": metrics_m["ol"].get("alpha", np.nan),
+            "alpha_DA_nocdf": metrics_m["nocdf"].get("alpha", np.nan),
+            "alpha_DA_cdftrain": metrics_m["cdftrain"].get("alpha", np.nan),
+            "alpha_DA_v2": metrics_m["v2"].get("alpha", np.nan),
+            "beta_OL_p1": metrics_m["ol"].get("beta", np.nan),
+            "beta_DA_nocdf": metrics_m["nocdf"].get("beta", np.nan),
+            "beta_DA_cdftrain": metrics_m["cdftrain"].get("beta", np.nan),
+            "beta_DA_v2": metrics_m["v2"].get("beta", np.nan),
+            "PBIAS_OL_p1": metrics_m["ol"].get("PBIAS", np.nan),
+            "PBIAS_DA_nocdf": metrics_m["nocdf"].get("PBIAS", np.nan),
+            "PBIAS_DA_cdftrain": metrics_m["cdftrain"].get("PBIAS", np.nan),
+            "PBIAS_DA_v2": metrics_m["v2"].get("PBIAS", np.nan),
             "Statut": st,
-        })
+        }
+        rows.append(row_dict)
 
     return pd.DataFrame(rows), m_kge_nocdf, m_kge_cdftrain, m_kge_v2, status_c3
 
@@ -1055,11 +1144,44 @@ def generate_markdown_report(df_criteria, df_increments, df_innovations, df_stre
     md_lines.append("## 4. Évaluation Hydrologique HyMAP (C3 & Stations du Sebou)\n")
     if not df_streamflow.empty:
         st_df = df_streamflow.copy()
-        for col in ["KGE_DA_nocdf", "KGE_DA_cdftrain", "KGE_DA_v2", "Delta_KGE_v2_vs_cdftrain"]:
-            st_df[col] = st_df[col].apply(lambda x: f"{x:.4f}" if isinstance(x, (int, float)) and not np.isnan(x) else "Non calculé")
-        md_lines.append(df_to_markdown(st_df))
+        kge_cols = [
+            "Station_ID", "Bassin", "Pas", "KGE_OL_p1", "KGE_DA_nocdf",
+            "KGE_DA_cdftrain", "KGE_DA_v2", "Delta_KGE_v2_vs_cdftrain", "Statut"
+        ]
+        disp_cols = [c for c in kge_cols if c in st_df.columns]
+        sub_disp = st_df[disp_cols].copy()
+        for col in ["KGE_OL_p1", "KGE_DA_nocdf", "KGE_DA_cdftrain", "KGE_DA_v2", "Delta_KGE_v2_vs_cdftrain"]:
+            if col in sub_disp.columns:
+                sub_disp[col] = sub_disp[col].apply(lambda x: f"{x:.4f}" if isinstance(x, (int, float)) and not np.isnan(x) else "Non calculé")
+        md_lines.append("### 4.1 Synthèse KGE par station (Référence OL P1 incluse)\n")
+        md_lines.append(df_to_markdown(sub_disp))
         md_lines.append("\n")
 
+        b_df = st_df[st_df["Bassin"] == "Bouregreg"].copy()
+        if not b_df.empty:
+            md_lines.append("### 4.2 Décomposition analytique du KGE (Stations du Bouregreg)\n")
+            decomp_rows = []
+            exp_labels = [
+                ("OL_p1", "Open-Loop (P1)"),
+                ("DA_nocdf", "DA-NoCDF"),
+                ("DA_cdftrain", "DA-CDF-train"),
+                ("DA_v2", "DA-V2"),
+            ]
+            for _, r in b_df.iterrows():
+                sid = r["Station_ID"]
+                for ek, elab in exp_labels:
+                    decomp_rows.append({
+                        "Station": sid,
+                        "Expérience": elab,
+                        "KGE": f"{r[f'KGE_{ek}']:.4f}" if f"KGE_{ek}" in r and pd.notnull(r[f"KGE_{ek}"]) else "N/A",
+                        "r": f"{r[f'r_{ek}']:.4f}" if f"r_{ek}" in r and pd.notnull(r[f"r_{ek}"]) else "N/A",
+                        "alpha (dispersion)": f"{r[f'alpha_{ek}']:.4f}" if f"alpha_{ek}" in r and pd.notnull(r[f"alpha_{ek}"]) else "N/A",
+                        "beta (volume)": f"{r[f'beta_{ek}']:.4f}" if f"beta_{ek}" in r and pd.notnull(r[f"beta_{ek}"]) else "N/A",
+                        "PBIAS (%)": f"{r[f'PBIAS_{ek}']:.2f}%" if f"PBIAS_{ek}" in r and pd.notnull(r[f"PBIAS_{ek}"]) else "N/A",
+                    })
+            df_decomp = pd.DataFrame(decomp_rows)
+            md_lines.append(df_to_markdown(df_decomp))
+            md_lines.append("\n")
     md_lines.append("## 5. Diagnostics de Caractérisation et Garde-Fou\n")
     if not df_diagnostics.empty:
         d_df = df_diagnostics.copy()
@@ -1100,6 +1222,9 @@ def main():
                         default=os.path.join(P1_DIR, "data/streamflow_clean/obs_monthly.csv"),
                         help="Fichier des débits mensuels observés.")
     parser.add_argument("--output-dir", type=str, default="reports", help="Dossier de destination des rapports.")
+    parser.add_argument("--opl-csv", type=str,
+                        default=os.path.join(P1_DIR, "experiments/NorthMor/routing/output/OPL_2016_2020_corrigee/t7_sim_daily_12stations_corrigee.csv"),
+                        help="Fichier CSV des débits journaliers de l'OL de référence P1.")
     parser.add_argument("--skip-hymap", action="store_true", help="Ignore l'évaluation HyMAP et marque C3 comme 'Non calculé'.")
     parser.add_argument("--skip-external-diags", action="store_true", help="Ignore le calcul des diagnostics externes GLEAM et ASCAT.")
     args = parser.parse_args()
@@ -1154,7 +1279,8 @@ def main():
     # 3. Débits et KGE (C3)
     df_stations = pd.read_csv(args.stations_csv) if os.path.exists(args.stations_csv) else pd.DataFrame()
     df_streamflow, m_kge_nocdf, m_kge_cdftrain, m_kge_v2, status_c3 = evaluate_streamflow_for_experiments(
-        args.hymap_dir, df_stations, args.obs_daily_csv, args.obs_monthly_csv, skip_hymap=args.skip_hymap
+        args.hymap_dir, df_stations, args.obs_daily_csv, args.obs_monthly_csv,
+        p1_opl_csv=getattr(args, "opl_csv", None), skip_hymap=args.skip_hymap
     )
 
     # 4. Évaluation des critères Décision 16
