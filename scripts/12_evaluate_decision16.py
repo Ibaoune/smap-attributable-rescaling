@@ -791,6 +791,8 @@ def evaluate_streamflow_for_experiments(hymap_out_dir, df_stations, obs_daily_cs
     # Lecture des débits observés
     df_obs_d = pd.read_csv(obs_daily_csv) if os.path.exists(obs_daily_csv) else pd.DataFrame()
     df_obs_m = pd.read_csv(obs_monthly_csv) if os.path.exists(obs_monthly_csv) else pd.DataFrame()
+    if not df_obs_m.empty and "annee" in df_obs_m.columns and "mois" in df_obs_m.columns and "year_month" not in df_obs_m.columns:
+        df_obs_m["year_month"] = df_obs_m["annee"].astype(str) + "-" + df_obs_m["mois"].astype(str).str.zfill(2)
 
     rows = []
     kge_c3_nocdf = []
