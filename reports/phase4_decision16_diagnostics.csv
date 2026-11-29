@@ -1,0 +1,5 @@
+Diagnostic,Description,DA_nocdf,DA_cdftrain,DA_v2,Unite,Statut
+Garde_Fou_Source_Obs,Conformité de source des observations assimilées (check_obs_source),100.00%,100.00%,100.00%,%,Validé
+Bilan_Ruissellement_NoahMP,Ruissellement total simulé par Noah-MP (Qs + Qsb),21.154120612520018,20.80650592261156,25.458685124080333,mm/an,Calculé
+Correlation_ET_GLEAM,Corrélation spatio-temporelle médiane avec GLEAM v4.3a (Annuel),0.44164955615997314,0.4087836742401123,0.47774311900138855,-,Calculé
+Correlation_RZSM_ASCAT,"Corrélation temporelle médiane avec ASCAT SWI T=20 (Couches 2-3, GMIA=0)",0.09269820898771286,0.08015666902065277,0.18661807477474213,-,Calculé

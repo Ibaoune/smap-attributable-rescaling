@@ -1,0 +1,4 @@
+Critere,Description,Periode,DA_nocdf,DA_cdftrain,DA_v2,Condition,Statut
+C1,Incrément superficiel moyen couche 1 (|mean inc L1|),Annuel_2019,0.00039671421427059795,0.0003444528650489898,0.00012458525152430868,DA-V2 < DA-NoCDF,Validé
+C2,Bilan volumique d'eau ajoutée (|W_assim| mm),Annuel_2019,76.15732556023724,4.629109627495975,9.217445458978357,DA-V2 < DA-NoCDF,Validé
+C3,"KGE journalier moyen sur b_l_chafia, b_s_jabeur, b_a_loudah",Annuel_2019,-2.277953870043007,-1.6920745543555393,-3.6035670306568277,DA-V2 >= DA-CDF-train - 0.05,Non validé
