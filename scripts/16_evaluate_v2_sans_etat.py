@@ -12,7 +12,11 @@ Protocol:
 - Evaluated on both 2019 and 2020 test years.
 - Same Decision 15 metrics: Bias, RMSE, ubRMSE, r(SMAP*, SSM_OL), r_anom(SMAP*, SMAP_raw),
   GMIA contrast with block bootstrap, and seasonal breakdowns.
-- Evaluated on Specific Assimilable and Common Assimilable samples.
+- Evaluated on:
+  1. Specific Assimilable sample
+  2. Common-2 Assimilable sample (V2 and B2-train, identical to Decision 15)
+  3. Common-3 Assimilable sample (V2, B2-train, and V2_sansEtat)
+- Strict assertion: bit-for-bit reproduction of Decision 15 for V2 and B2-train (< 1e-6).
 - Purely descriptive (no pass/fail criteria).
 - Mandatory mention: "sensibilité post hoc ; 2020 n'est plus scellé".
 """
@@ -237,7 +241,7 @@ def evaluate_year(year, feature_cols, idx_rem, idx_doy_sin, idx_doy_cos, idx_ctx
     phi_context_rep = shap_vals[:, idx_ctx_rep].sum(axis=1)
 
     # 3. Define Variants
-    # Variant 1: Nominal V2 (V2_Rem_ContextRep)
+    # Variant 1: Nominal V2 (LGB_V2_Rem_ContextRep)
     df['smap_star_v2'] = df['smap_sm'] - (phi_0 + phi_removable + phi_context_rep)
     df['d_res_v2'] = df['smap_star_v2'] - df['ssm_ol_daily']
     df['under_wlt_v2'] = (df['smap_star_v2'] < df['wlt_thresh']).astype(int)
@@ -261,12 +265,62 @@ def evaluate_year(year, feature_cols, idx_rem, idx_doy_sin, idx_doy_cos, idx_ctx
         (~df['smap_star_v2_sans_etat'].isna())
     )
 
-    # Common assimilable sample between V2, V2_sansEtat, and B2_train
-    df['assimilable_common'] = (
+    # 4. Populations
+    # Common-2 (V2 and B2-train, identical to Decision 15 reference)
+    df['assimilable_common_2'] = (
+        df['assimilable_b2_train'] &
+        df['assimilable_v2']
+    )
+
+    # Common-3 (V2, B2-train, and V2_sansEtat)
+    df['assimilable_common_3'] = (
         df['assimilable_b2_train'] &
         df['assimilable_v2'] &
         df['assimilable_v2_sans_etat']
     )
+
+    # 5. STRICT ASSERTIONS: Bit-for-bit reproduction of Decision 15 on Specific Assimilable sample (< 1e-6)
+    ref_file = os.path.join(REPORTS_DIR, "phase2c_lgb_metrics.csv" if year == 2019 else "phase3_test2020_metrics.csv")
+    if not os.path.exists(ref_file):
+        raise FileNotFoundError(f"Missing reference metrics file: {ref_file}")
+    ref_df = pd.read_csv(ref_file)
+
+    for model_name, star_col, d_col, assim_col, ref_model in [
+        ('LGB_V2_Nominal', 'smap_star_v2', 'd_res_v2', 'assimilable_v2', 'LGB_V2_Rem_ContextRep'),
+        ('B2_train_CDF', 'smap_star_b2_train', 'd_res_b2_train', 'assimilable_b2_train', 'B2_train_CDF')
+    ]:
+        sub_chk = df[df[assim_col]].copy()
+        n_calc = len(sub_chk)
+        pct_calc = n_calc / n_base_qc * 100.0
+        bias_calc = float(np.mean(sub_chk[d_col].values))
+        rmse_calc = float(np.sqrt(np.mean(sub_chk[d_col].values ** 2)))
+
+        anom_raw = (sub_chk['smap_sm'] - sub_chk.groupby(['pixel_id', 'month'])['smap_sm'].transform('mean')).values
+        anom_star = (sub_chk[star_col] - sub_chk.groupby(['pixel_id', 'month'])[star_col].transform('mean')).values
+        valid_a = ~(np.isnan(anom_raw) | np.isnan(anom_star))
+        ranom_calc = float(np.corrcoef(anom_raw[valid_a], anom_star[valid_a])[0, 1])
+
+        ref_row = ref_df[(ref_df['evaluation_population'] == 'Specific_Assimilable') & (ref_df['model'] == ref_model)].iloc[0]
+
+        diff_bias = abs(bias_calc - ref_row['bias'])
+        diff_rmse = abs(rmse_calc - ref_row['rmse'])
+        diff_ranom = abs(ranom_calc - ref_row['r_anom_with_smap_raw'])
+        diff_pct = abs(pct_calc - ref_row['assimilable_pct'])
+        diff_n = abs(n_calc - ref_row['n_assimilable'])
+
+        print(f"[{year} {model_name}] ASSERT CHECK vs Decision 15: diff_bias={diff_bias:.2e}, diff_rmse={diff_rmse:.2e}, diff_ranom={diff_ranom:.2e}, diff_pct={diff_pct:.2e}")
+        if diff_bias >= 1e-6 or diff_rmse >= 1e-6 or diff_ranom >= 1e-6 or diff_pct >= 1e-6 or diff_n != 0:
+            err_msg = (
+                f"Discrepancy in Year {year} for {model_name}:\n"
+                f"  n_assimilable: calc={n_calc}, ref={ref_row['n_assimilable']} (diff={diff_n})\n"
+                f"  pct: calc={pct_calc}, ref={ref_row['assimilable_pct']} (diff={diff_pct})\n"
+                f"  bias: calc={bias_calc}, ref={ref_row['bias']} (diff={diff_bias})\n"
+                f"  rmse: calc={rmse_calc}, ref={ref_row['rmse']} (diff={diff_rmse})\n"
+                f"  r_anom: calc={ranom_calc}, ref={ref_row['r_anom_with_smap_raw']} (diff={diff_ranom})"
+            )
+            raise AssertionError(err_msg)
+
+    print(f"=== Year {year} Decision 15 reproductions verified (< 1e-6)! ===")
 
     models_to_eval = [
         ('V2_sansEtat', 'd_res_v2_sans_etat', 'smap_star_v2_sans_etat', 'assimilable_v2_sans_etat', 'under_wlt_v2_sans_etat'),
@@ -274,10 +328,16 @@ def evaluate_year(year, feature_cols, idx_rem, idx_doy_sin, idx_doy_cos, idx_ctx
         ('B2_train_CDF', 'd_res_b2_train', 'smap_star_b2_train', 'assimilable_b2_train', 'under_wlt_b2_train'),
     ]
 
-    # 4. Compute Protocol 2a Metrics
+    populations = [
+        ('Specific_Assimilable', None),
+        ('Common_Assimilable_2', 'assimilable_common_2'),
+        ('Common_Assimilable_3', 'assimilable_common_3'),
+    ]
+
+    # 6. Compute Protocol 2a Metrics
     print(f"Computing overall metrics for Year {year}...")
     metrics_rows = []
-    for pop_name, pop_col in [('Specific_Assimilable', None), ('Common_Assimilable', 'assimilable_common')]:
+    for pop_name, pop_col in populations:
         for name, d_col, star_col, assim_col, wlt_col in models_to_eval:
             if pop_col is None:
                 sub = df[df[assim_col]].copy()
@@ -331,10 +391,10 @@ def evaluate_year(year, feature_cols, idx_rem, idx_doy_sin, idx_doy_cos, idx_ctx
     df_metrics.to_csv(csv_metrics, index=False)
     print(f"Saved: {csv_metrics}")
 
-    # 5. Seasonal Metrics
+    # 7. Seasonal Metrics
     seasons = ['DJF', 'MAM', 'JJA', 'SON', 'Annual']
     seasonal_rows = []
-    for pop_name, pop_col in [('Specific_Assimilable', None), ('Common_Assimilable', 'assimilable_common')]:
+    for pop_name, pop_col in populations:
         for name, d_col, star_col, assim_col, wlt_col in models_to_eval:
             for s in seasons:
                 df_s = df if s == 'Annual' else df[df['season'] == s]
@@ -429,11 +489,12 @@ def main():
         f.write("## 1. Définition Mathématique\n\n")
         f.write("La variante $V2_{\\text{sansEtat}}$ est définie par :\n\n")
         f.write("$$\\mathrm{SMAP}^*_{V2\\_\\text{sansEtat}} = \\mathrm{SMAP} - (\\phi_0 + \\Phi_{\\text{removable}} + \\Phi_{\\text{doy\\_sin}} + \\Phi_{\\text{doy\\_cos}})$$\n\n")
-        f.write("Elle retire du signal SMAP la valeur de base $\\phi_0$, l'ensemble des 47 variables statiques et d'observation ($\\Phi_{\\text{removable}}$), ainsi que la composante harmonique du cycle saisonnier ($\\Phi_{\\text{doy\\_sin}} + \\Phi_{\\text{doy\\_cos}}$). ")
+        f.write("Elle retire du signal SMAP la constante $\\phi_0$, l'ensemble des 47 variables statiques et d'observation ($\\Phi_{\\text{removable}}$), ainsi que l'harmonique du cycle saisonnier ($\\Phi_{\\text{doy\\_sin}} + \\Phi_{\\text{doy\\_cos}}$). ")
         f.write("À la différence de la variante nominale $V2$, les contributions de l'état de surface antécédent ($\\phi(\\text{ssm\\_lag1})$) et de la distance au point de flétrissement ($\\phi(\\text{ssm\\_rel\\_wilt\\_ref\\_lag1})$) sont **conservées** dans SMAP.\n\n")
 
         for yr, df_m in [(2019, df_metrics_2019), (2020, df_metrics_2020)]:
             f.write(f"## 2. Performances Globales ({yr})\n\n")
+
             f.write(f"### Échantillon Spécifique Assimilable ({yr})\n\n")
             f.write("| Modèle | Obs Assimilables | % Assimilables | Rejets Flétrissement | Biais (m³/m³) | RMSE (m³/m³) | ubRMSE (m³/m³) | $r(\\mathrm{SMAP}^*, \\mathrm{SSM}_{\\mathrm{OL}})$ | $r_{\\mathrm{anom}}$ | Contraste GMIA (JJA) |\n")
             f.write("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n")
@@ -442,11 +503,19 @@ def main():
                 f.write(f"| {r['model']} | {int(r['n_assimilable']):,} | {r['assimilable_pct']:.2f}% | {int(r['wilt_rejections']):,} ({r['wilt_rejection_pct']:.2f}%) | {r['bias']:+.4f} | {r['rmse']:.4f} | {r['ubrmse']:.4f} | {r['r_smapstar_vs_ol']:.4f} | {r['r_anom_with_smap_raw']:.4f} | {r['gmia_contrast_cl_jja']:+.4f} |\n")
             f.write("\n")
 
-            f.write(f"### Échantillon Commun Assimilable ({yr})\n\n")
+            f.write(f"### Échantillon Commun à Deux Méthodes : V2 et B2-train ({yr})\n\n")
             f.write("| Modèle | Obs Communes | Biais (m³/m³) | RMSE (m³/m³) | ubRMSE (m³/m³) | $r(\\mathrm{SMAP}^*, \\mathrm{SSM}_{\\mathrm{OL}})$ | $r_{\\mathrm{anom}}$ | Contraste GMIA (JJA) |\n")
             f.write("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n")
-            sub_comm = df_m[df_m['evaluation_population'] == 'Common_Assimilable']
-            for _, r in sub_comm.iterrows():
+            sub_comm2 = df_m[df_m['evaluation_population'] == 'Common_Assimilable_2']
+            for _, r in sub_comm2.iterrows():
+                f.write(f"| {r['model']} | {int(r['n_assimilable']):,} | {r['bias']:+.4f} | {r['rmse']:.4f} | {r['ubrmse']:.4f} | {r['r_smapstar_vs_ol']:.4f} | {r['r_anom_with_smap_raw']:.4f} | {r['gmia_contrast_cl_jja']:+.4f} |\n")
+            f.write("\n")
+
+            f.write(f"### Échantillon Commun à Trois Méthodes : V2, B2-train et V2_sansEtat ({yr})\n\n")
+            f.write("| Modèle | Obs Communes | Biais (m³/m³) | RMSE (m³/m³) | ubRMSE (m³/m³) | $r(\\mathrm{SMAP}^*, \\mathrm{SSM}_{\\mathrm{OL}})$ | $r_{\\mathrm{anom}}$ | Contraste GMIA (JJA) |\n")
+            f.write("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n")
+            sub_comm3 = df_m[df_m['evaluation_population'] == 'Common_Assimilable_3']
+            for _, r in sub_comm3.iterrows():
                 f.write(f"| {r['model']} | {int(r['n_assimilable']):,} | {r['bias']:+.4f} | {r['rmse']:.4f} | {r['ubrmse']:.4f} | {r['r_smapstar_vs_ol']:.4f} | {r['r_anom_with_smap_raw']:.4f} | {r['gmia_contrast_cl_jja']:+.4f} |\n")
             f.write("\n")
 
