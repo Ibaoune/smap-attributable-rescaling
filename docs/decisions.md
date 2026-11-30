@@ -255,6 +255,10 @@ Ce document consigne les décisions méthodologiques formelles actées pour le p
 
 Dans le cadre de l'adoption de la « version courte » de la Phase 3 (méthode, évaluation en amont du filtre et pilote DA 2019 ; extension DA 2016–2020 reportée après soumission du papier), les analyses complémentaires suivantes sont formellement pré-enregistrées avant toute soumission de calcul :
 
+### Erratum (pré-enregistrement des analyses complémentaires)
+- **Nomenclature des 4 groupes de prédicteurs** : Les 4 groupes formels sont `removable`, `retained`, `context_representation` et `context_process`. La mention « Static, Forcing, State, Seasonality » constituait une erreur de rédaction matérielle dans l'entrée initiale.
+- **Critère d'ordre bloc par bloc** : Le critère d'ordre des groupes s'entend bloc par bloc : pour chaque bloc spatial (fold 0 à 4), l'ordre XGBoost doit être strictement identique à l'ordre LightGBM de ce même bloc, et cela dans **5 blocs sur 5**.
+
 ### 1. Robustesse de l'Hypothèse H4 sous XGBoost
 - **Données et protocole** : Mêmes données matricielles, mêmes 66 prédicteurs, mêmes 5 blocs spatiaux (spatial block CV) et mêmes graines aléatoires que l'entraînement LightGBM de référence (Décisions 12 et 13).
 - **Moteur d'apprentissage** : XGBoost exécuté sur CPU avec `tree_method=hist`.
