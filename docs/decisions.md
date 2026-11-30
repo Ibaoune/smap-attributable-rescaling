@@ -248,3 +248,30 @@ Ce document consigne les décisions méthodologiques formelles actées pour le p
     $$\text{Part expliquée} = \frac{\beta_{\text{ENSOL}} - \beta_{\text{OLP1}}}{\beta_{\text{DA}} - \beta_{\text{OLP1}}}$$
     pour chaque run DA.
 - **Portée et statut** : Analyse post hoc de compréhension physique. **Le verdict de la Décision 16 ne change pas** (le verdict C3 non validé et le rejet de l'extension 2016–2020 restent définitifs).
+
+---
+
+## Analyses complémentaires version courte (pré-enregistrées)
+
+Dans le cadre de l'adoption de la « version courte » de la Phase 3 (méthode, évaluation en amont du filtre et pilote DA 2019 ; extension DA 2016–2020 reportée après soumission du papier), les analyses complémentaires suivantes sont formellement pré-enregistrées avant toute soumission de calcul :
+
+### 1. Robustesse de l'Hypothèse H4 sous XGBoost
+- **Données et protocole** : Mêmes données matricielles, mêmes 66 prédicteurs, mêmes 5 blocs spatiaux (spatial block CV) et mêmes graines aléatoires que l'entraînement LightGBM de référence (Décisions 12 et 13).
+- **Moteur d'apprentissage** : XGBoost exécuté sur CPU avec `tree_method=hist`.
+- **Explicabilité SHAP** : Calcul SHAP exact (`pred_contribs`) sur exactement les mêmes lignes d'évaluation que celles utilisées pour LightGBM.
+- **Grandeurs à rapporter** :
+  - Ordre d'importance des 4 groupes de prédicteurs (Static, Forcing, State, Seasonality) dans chacun des 5 blocs spatiaux ;
+  - Corrélation de rang de Spearman des importances de variables face à LightGBM : sur le Top 15 des variables d'une part, et sur l'ensemble des 66 variables d'autre part.
+- **Critère formel de validation** : L'hypothèse H4 est déclarée **soutenue pour XGBoost** si et seulement si :
+  1. L'ordre d'importance des 4 groupes est strictement identique à celui de LightGBM dans **5 blocs sur 5** ;
+  2. Le coefficient de Spearman des rangs sur le Top 15 est d'au moins **0,80**.
+- **Comparaison au Random Forest** : Le modèle Random Forest historique (Décision 10) est comparé uniquement sur l'ordre des 4 groupes, avec la mention explicite et obligatoire : *« historique, 20 obs/pixel, SHAP approché »*.
+
+### 2. Variante V2 sans l'état du modèle ($V2_{\text{sansEtat}}$)
+- **Formulation mathématique** :
+  $$V2_{\text{sansEtat}} = \text{SMAP} - (\phi_0 + \Phi_{\text{removable}} + \Phi_{\text{doy\_sin}} + \Phi_{\text{doy\_cos}})$$
+  Cette variante conserve dans le signal SMAP corrigé les contributions attribuées à l'état du modèle, à savoir l'humidité de surface de la veille et la distance au point de flétrissement (seules sont soustraites la constante $\phi_0$, les contributions des prédicteurs amovibles $\Phi_{\text{removable}}$ et l'harmonique annuelle $\Phi_{\text{doy}}$).
+- **Protocole d'inférence** : Calcul direct par recomposition des valeurs SHAP issues du modèle LightGBM déjà sauvegardé, **sans aucun réentraînement**.
+- **Métriques rapportées** : Mêmes métriques de diagnostic et d'évaluation que la Décision 15, évaluées sur l'année pilote 2019 et sur l'année de test 2020.
+- **Mention obligatoire** : Rapportée avec la mention explicite et obligatoire : *« sensibilité post hoc ; 2020 n'est plus scellé »*.
+- **Statut décisionnel** : Analyse purement descriptive de sensibilité physique post hoc, **sans critère de réussite ou d'échec**.
