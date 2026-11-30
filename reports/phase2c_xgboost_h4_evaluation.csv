@@ -1,0 +1,2 @@
+Model,Tree_Method,Folds_Evaluated,Group_Order_Match_5_of_5,Blocks_Matched,Spearman_Top15_vs_LGB,Spearman_All66_vs_LGB,Criterion_Spearman_ge_08,Criterion_Block_Order_Match_5of5,H4_Verdict
+XGBoost,hist (CPU),5,True,5/5,0.9865955682199673,0.9980688344126879,True,True,Validé (H4 soutenue)
