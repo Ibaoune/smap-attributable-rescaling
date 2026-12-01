@@ -308,3 +308,47 @@ Dans le cadre de l'adoption de la « version courte » de la Phase 3 (méthode, 
 - **Hypothèse pré-enregistrée** : $W_{\text{app}} > 0$ pour les trois runs DA, et l'écart proposé − appliqué est le plus grand pour `DA-NoCDF`.
 - **Constat factuel (`reports/phase4_applied_water_2019.csv`, job SLURM `8473088`)** : $W_{\text{app}} > 0$ pour `DA-CDF-train` (`+32.707 mm/an`) et `DA-V2` (`+35.846 mm/an`), $W_{\text{app}} < 0$ pour `DA-NoCDF` (`-65.177 mm/an`), et l'écart proposé − appliqué est maximal en valeur absolue pour `DA-CDF-train` (`-37.336 mm/an`, contre `-26.629 mm/an` pour `DA-V2` et `-10.980 mm/an` pour `DA-NoCDF`) ; $R(\text{ENS\_OL}) = +69.466\text{ mm/an}$.
 - **Portée et statut** : Diagnostic post hoc non décisionnel de compréhension physique. **Le verdict de la Décision 16 ne change pas** (le verdict C3 non validé et le rejet de l'extension 2016–2020 restent définitifs).
+
+---
+
+## Analyses complémentaires Phase 5 (pré-enregistrées — post hoc, non décisionnelles)
+
+Les analyses diagnostiques et de robustesse ci-dessous sont pré-enregistrées avant toute exécution de calcul. Elles sont **strictement post hoc et non décisionnelles** : les verdicts des Décisions 15 et 16 restent définitivement inchangés, et pour toute évaluation incluant l'année 2020 il est rappelé que **2020 n'est plus scellé**.
+
+### Bloc 1b & 1c — Bilan d'eau par bassin du Bouregreg et décomposition des termes (post hoc, non décisionnel)
+- **But** : Décliner le bilan d'eau de l'eau réellement appliquée (E2a) aux 3 sous-bassins amont du Bouregreg (`b_l_chafia`, `b_s_jabeur`, `b_a_loudah`) et décomposer les termes du bilan sur le domaine terre et chaque bassin.
+- **Règle de passage HyMAP (120×180) ↔ LIS (121×181)** : adjoint exact du stencil bilinéaire à 4 coins ($X_{\text{HyMAP}}[r,c] = \frac{1}{4}\sum_{\text{4 coins}} X_{\text{LIS}}$) pondéré par `HYMAP_grid_area` (`weight_lis_grarea_{station}` dans `data/interim/bouregreg_upstream_masks.nc`, issu de `get_catchment_cells` dans P1 `diagnostic_lalla_chafia_flux.py`).
+- **Formules** : $R = \Delta S + \text{ET} + Q - P$, $W_{\text{app}}(\text{DA}) = R_{\text{DA}} - R_{\text{ENS\_OL}}$ (même définition qu'E2a).
+- **Grandeurs rapportées** : par mois (2019-01 à 2019-12) et annuel 2019 pour chaque bassin (`reports/phase4_applied_water_bouregreg_2019.csv`) : $R(\text{ENS\_OL})$, $W_{\text{app}}$ des 3 DA, $W_{\text{prop}}$ (net, $W_+$, $W_-$, $W_{\text{abs}}$) et $\text{Prop} - \text{App}$ ; décomposition sur domaine et chaque bassin pour OL P1, `ENS_OL_2019` et les 3 DA (`reports/phase4_budget_components_2019.csv`) : $Q_s$, $Q_{sb}$, $\text{ET}$, $\Delta S$ par couche (1 à 4) et $\Delta S_{\text{WA}}$ (aquifère).
+
+### Bloc 2b & 2c — Origine du résidu d'ensemble `ENS_OL` et fermeture de l'OL P1 (post hoc, non décisionnel)
+- **But** : Isoler la contribution des perturbations d'état d'humidité du sol au résidu annuel de $+69{,}466\text{ mm/an}$ ($+4{,}209\text{ mm}$ en janvier 2019) observé dans `ENS_OL_2019`, et mesurer la fermeture exacte de l'OL déterministe P1 (`OPL_noirr_2016_2020`) sur 2019.
+- **Expérience 2b** : `ENS_OL_nostpert_201901` (répertoire isolé `experiments/da_v2/ENS_OL_nostpert_201901`), identique à `ENS_OL_2019` pour janvier 2019 (même restart `ENS_OL_2018Q4`, mêmes forçages et perturbations de forçage GMAO), avec `State perturbation algorithm: "none"`.
+- **Formule** : $R = \Delta S + \text{ET} + Q - P$ (méthode du script 20, restarts instantanés `LIS_RST_NOAHMP401_201901010000` et `201902010000` pour 2b ; `201901010000` et `202001010000` pour OL P1 en 2c).
+- **Grandeurs rapportées** : $R(\text{ENS\_OL\_nostpert\_201901})$ vs $R(\text{ENS\_OL\_2019})$ en janvier 2019, $R(\text{OL\_p1})$ sur 2019 (mensuel et annuel), et diff de config (`reports/phase4_closure_diagnostics_2019.csv`, rapport `.md`).
+
+### Bloc 3a & 3b — Diagnostics indépendants ASCAT (jours appariés) et GLEAM (grille native) (post hoc, non décisionnel)
+- **But** : Fournir des diagnostics satellites complémentaires corrigeant les deux artefacts identifiés dans le script 12 (moments non appariés sur ASCAT ; interpolation fine de GLEAM vers 0,05°). Ne remplacent pas les diagnostics committés de la Décision 16.
+- **Formules** :
+  - **3a (ASCAT SWI T=20)** : corrélation de Pearson temporelle par maille (`LANDMASK == 1 & irrigfrac_gmia == 0`) calculée strictement sur les jours où ASCAT est fini (`m_mod` et `m_obs` centrés et réduits sur les mêmes jours valides), pour OL P1, `ENS_OL_2019` et les 3 DA, par saison (`DJF`, `MAM`, `JJA`, `SON`) et `Annuel_2019`.
+  - **3b (GLEAM)** : agrégation de `Evap_tavg` Noah-MP vers la grille native du fichier GLEAM par moyenne pondérée par l'aire sphérique des mailles, appariement explicite par date, calcul de la corrélation $r$, corrélation d'anomalies $r_{\text{anom}}$ (moyenne mensuelle soustraite ou saisonnière), biais et RMSE pour OL P1, `ENS_OL_2019` et les 3 DA, par saison et en annuel.
+- **Grandeurs rapportées** : médiane spatiale des métriques, nombre de pixels utilisés, médiane du nombre de jours valides par pixel, et audit des flags/valeurs des fichiers bruts ASCAT (`reports/phase4_ascat_paired_2019.csv`, `reports/phase4_gleam_native_2019.csv`).
+
+### Bloc 4 — Évaluation hors assimilation : benchmark `ML-Full`, populations et bootstrap (post hoc, non décisionnel ; 2020 n'est plus scellé)
+- **But** : Quantifier la performance prédictive de LightGBM sur $d$, ajouter le benchmark `ML-Full` sans réentraînement, comparer les 9 méthodes (`B0`, `B1`, `B2`, `B2-train`, `V1`, `V2`, `V3`, `ML-Full`, `V2_sansEtat`) sur 4 populations emboîtées, et calculer des intervalles de confiance à 95 % par bootstrap spatial.
+- **Formules** :
+  - `ML-Full` : $\text{SMAP}^*_{\text{ML-Full}} = \text{SMAP} - \left(\phi_0 + \sum_{j=1}^{66} \phi_j\right)$ à partir de `data/interim/lgb_contrib_2019.npy` et `lgb_contrib_2020.npy` ;
+  - 4 populations : (i) avant contrôle de flétrissement (QC non-wilt) ; (ii) échantillon assimilable propre à chaque méthode ; (iii) intersection des 7 méthodes d'origine (Décision 15) ; (iv) intersection `V2 ∩ B2-train` ;
+  - Bootstrap par blocs spatiaux de 1° ($B = 1000$, graine 42) sur les écarts `V2 − B2-train` de $|\text{biais}|$, $\text{RMSE}$ et $r_{\text{anom}}$ sur (iii) et (iv) en 2019 et 2020.
+- **Grandeurs rapportées** : RMSE, $r$, biais de $\hat{d}$ vs $d$ (2019 et 2020, par saison) ; biais, RMSE, ubRMSE, $r_{\text{SMAP}^*\text{ vs OL}}$, $r_{\text{anom}}$ et part assimilable sur les 4 populations ; IC 95 % bootstrap (`reports/phase5_offline_populations.csv`, `reports/phase5_bootstrap.csv`, `reports/phase5_lgb_pred_d_metrics.csv`).
+
+### Bloc 5 — Variante `ML_noState` : réentraînement sans variables d'état et de flux Noah-MP (post hoc, non décisionnel ; 2020 n'est plus scellé)
+- **But** : Tester l'effet du retrait complet des variables d'état et de flux de Noah-MP dès l'entraînement du modèle LightGBM.
+- **Protocole** : mêmes hyperparamètres LightGBM, mêmes données 2016–2018, même tirage stratifié (`rand_sort`, 100 obs/pixel, graine 42) et mêmes 5 blocs spatiaux que le script 10, en retirant `ssm_lag1`, `ssm_rel_wilt_ref_lag1` et les 8 variables de `context_process` (56 prédicteurs conservés : 47 `removable`, 7 `retained`, 2 saisonniers `doy_sin`, `doy_cos`).
+- **Formule** : $\text{SMAP}^*_{\text{V2\_MLnoState}} = \text{SMAP} - (\phi_0 + \Phi_{\text{removable}} + \Phi_{\text{doy\_sin}} + \Phi_{\text{doy\_cos}})$ via TreeSHAP exact (`pred_contrib=True`).
+- **Grandeurs rapportées** : performance de prédiction de $d$ en CV spatiale 5 blocs (RMSE, $r$, biais), ordre des groupes restants par bloc, et évaluation 2019 et 2020 sur les 4 populations du bloc 4 (`reports/phase5_ml_nostate_*.csv`, rapport `.md`).
+
+### Bloc 6 — Importances SHAP par groupe : comparaison $I_1$ vs $I_2$ (post hoc, non décisionnel)
+- **But** : Vérifier la sensibilité de l'ordre des 4 groupes de prédicteurs à la définition de l'importance de groupe (avec ou sans compensation de signes intra-groupe).
+- **Formules** : pour chaque groupe $G$, $I_1(G) = \sum_{j \in G} \mathbb{E}[|\phi_j|]$ et $I_2(G) = \mathbb{E}\big[\big|\sum_{j \in G} \phi_j\big|\big]$.
+- **Grandeurs rapportées** : $I_1$, $I_2$ et rang de chacun des 4 groupes pour les 5 blocs de validation croisée (modèles LightGBM de pli, 25 000 obs/pli) et pour le modèle complet sur 2019 et 2020 (sur les mêmes populations que le bloc 4) (`reports/phase5_shap_group_definitions.csv`).
