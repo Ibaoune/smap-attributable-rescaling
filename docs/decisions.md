@@ -286,3 +286,24 @@ Dans le cadre de l'adoption de la « version courte » de la Phase 3 (méthode, 
   - En revanche, le script d'évaluation SHAP (`scripts/15_evaluate_xgboost_shap.py`, lignes 99–110) reconstruit la table par `groupby('pixel_id')` + `group.sample(n=100, random_state=42)` sans mélange global préalable. Le tirage ultérieur des 25 000 observations par pli (`seed = 42 + fold`, lignes 179–182) porte donc sur un échantillon indépendant de même taille (25 000 lignes par pli) issu de la même population 2016–2018 et des mêmes 5 blocs spatiaux, mais non identique ligne à ligne à celui de LightGBM.
   - À titre complémentaire d'alignement des hyperparamètres : `subsample=0.8` est actif à chaque itération dans XGBoost (`scripts/14_train_phase2c_xgboost_fold.py`, l. 140), alors que `subsample_freq` n'étant pas défini dans LightGBM (`scripts/10_train_phase2c_lightgbm.py`, l. 226 et 397, valeur par défaut `0`), le sous-échantillonnage de lignes n'était pas activé dans `LGBMRegressor`.
 - **Statut** : Déviation documentée sans relance ; les résultats rapportés dans `reports/phase2c_xgboost_h4_evaluation.csv` et `reports/phase2c_xgboost_h4_report.md` (commit `d911128`) restent inchangés.
+
+---
+
+## Décision 16 — eau réellement appliquée (diagnostic post hoc, non décisionnel)
+- **Objet** : Estimer l'eau effectivement appliquée aux états de Noah-MP par l'assimilation EnKF (après passage dans `noahmp401_setsoilm.F90`) par fermeture du bilan d'eau pronostique en prenant `ENS_OL_2019` comme référence sans assimilation, sur l'année 2019.
+- **Formule de bilan (moyenne sur le domaine terre `LANDMASK == 1`, en mm)** :
+  $$W_{\text{app}}(\text{DA}) = R_{\text{DA}} - R_{\text{ENS\_OL}}, \qquad R = \Delta S + \text{ET} + Q - P$$
+  où, pour chaque mois (2019-01 à 2019-12) et en cumul annuel 2019 :
+  - $\Delta S = S(t_{\text{fin}}) - S(t_{\text{début}})$ est calculé mois par mois à partir des fichiers restarts instantanés de début et fin de mois (`LIS_RST_NOAHMP401_YYYYMM010000.d01.nc`), par moyenne des 20 membres d'ensemble de :
+    $$S = \sum_{l=1}^{4} \text{SMC}_l \cdot \Delta z_l \cdot 1000 + \text{CANWAT} + \text{SNEQV} + \text{WA} + \text{WSLAKE}, \qquad \Delta z = [0{,}1;\, 0{,}3;\, 0{,}6;\, 1{,}0]\,\text{m}$$
+  - $\text{ET} = 86\,400 \sum_{d} \text{Evap\_tavg}(d)$ ;
+  - $Q = 86\,400 \sum_{d} \big(\text{Qs\_tavg}(d) + \text{Qsb\_tavg}(d)\big)$ ;
+  - $P = 86\,400 \sum_{d} \big(\text{Rainf\_tavg}(d) + \text{Snowf\_tavg}(d)\big)$.
+- **Contrôle préalable des précipitations** : vérification sous SLURM de l'écart maximal absolu journalier pixel par pixel de `TotalPrecip_tavg` et de `Rainf_tavg + Snowf_tavg` entre chaque run DA et `ENS_OL_2019`, ainsi que de $\Delta P$ annuel en moyenne sur le domaine terre.
+- **Grandeurs rapportées (par mois et pour l'année 2019 complète)** :
+  1. $R(\text{ENS\_OL})$, qui mesure la fermeture du bilan d'eau sans assimilation ;
+  2. $W_{\text{app}}$ pour chaque run DA (`DA-NoCDF`, `DA-CDF-train`, `DA-V2`) ;
+  3. Les incréments proposés issus des fichiers `anlys_incr`, en version nette ($W_{\text{prop}}$), positive ($W_+$), négative ($W_-$) et absolue ($W_{\text{abs}}$) ;
+  4. L'écart proposé − appliqué ($W_{\text{prop}} - W_{\text{app}}$) pour chaque run DA.
+- **Hypothèse pré-enregistrée** : $W_{\text{app}} > 0$ pour les trois runs DA, et l'écart proposé − appliqué est le plus grand pour `DA-NoCDF`.
+- **Portée et statut** : Diagnostic post hoc non décisionnel de compréhension physique. **Le verdict de la Décision 16 ne change pas** (le verdict C3 non validé et le rejet de l'extension 2016–2020 restent définitifs).
