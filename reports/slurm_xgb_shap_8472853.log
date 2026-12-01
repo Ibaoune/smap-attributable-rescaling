@@ -1,0 +1,51 @@
+=== Running XGBoost TreeSHAP Evaluation ===
+Node: slurm-compute-h21a5-u7-svn2, Date: Tue Dec  1 23:39:59 +01 2026
+=== STARTING PHASE 2c XGBOOST EXACT TREESHAP & H4 EVALUATION (suffix='_rows_aligned') ===
+LGB Fold 0 Order: context_representation > removable > context_process > retained
+LGB Fold 1 Order: context_representation > removable > context_process > retained
+LGB Fold 2 Order: context_representation > removable > context_process > retained
+LGB Fold 3 Order: context_representation > removable > context_process > retained
+LGB Fold 4 Order: context_representation > removable > context_process > retained
+RF Fold 0 Order: context > removable > retained
+RF Fold 1 Order: context > removable > retained
+RF Fold 2 Order: context > removable > retained
+RF Fold 3 Order: context > removable > retained
+RF Fold 4 Order: context > removable > retained
+Training data loaded: 1,425,000 rows in 23.17s
+
+--- Fold 0 ---
+Computing exact TreeSHAP on fold 0 (25,000 points)...
+Fold 0 TreeSHAP computed in 5.2s
+Fold 0 XGB: context_representation > removable > context_process > retained
+Fold 0 LGB: context_representation > removable > context_process > retained | Match: True
+
+--- Fold 1 ---
+Computing exact TreeSHAP on fold 1 (25,000 points)...
+Fold 1 TreeSHAP computed in 5.2s
+Fold 1 XGB: context_representation > removable > context_process > retained
+Fold 1 LGB: context_representation > removable > context_process > retained | Match: True
+
+--- Fold 2 ---
+Computing exact TreeSHAP on fold 2 (25,000 points)...
+Fold 2 TreeSHAP computed in 5.1s
+Fold 2 XGB: context_representation > removable > context_process > retained
+Fold 2 LGB: context_representation > removable > context_process > retained | Match: True
+
+--- Fold 3 ---
+Computing exact TreeSHAP on fold 3 (25,000 points)...
+Fold 3 TreeSHAP computed in 5.1s
+Fold 3 XGB: context_representation > removable > context_process > retained
+Fold 3 LGB: context_representation > removable > context_process > retained | Match: True
+
+--- Fold 4 ---
+Computing exact TreeSHAP on fold 4 (25,000 points)...
+Fold 4 TreeSHAP computed in 5.1s
+Fold 4 XGB: context_representation > removable > context_process > retained
+Fold 4 LGB: context_representation > removable > context_process > retained | Match: True
+Spearman rank correlation vs LightGBM: Top 15 = 0.9866, All 66 = 0.9979
+Saved: /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase2c_xgboost_h4_evaluation_rows_aligned.csv
+Saved: /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase2c_xgboost_group_ranks_rows_aligned.csv
+Saved: /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase2c_xgboost_feature_ranks_rows_aligned.csv
+Report saved to /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase2c_xgboost_h4_report_rows_aligned.md
+=== XGBoost SHAP Evaluation completed in 50.3s ===
+=== XGBoost TreeSHAP Evaluation Finished: Tue Dec  1 23:40:58 +01 2026 ===

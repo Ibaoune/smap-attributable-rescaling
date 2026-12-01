@@ -17,6 +17,7 @@ import os
 import sys
 import time
 import argparse
+import importlib.util
 import yaml
 import numpy as np
 import pandas as pd
@@ -32,6 +33,13 @@ REPORTS_DIR = os.path.join(BASE_DIR, "reports")
 LGB_RANKS_CSV = os.path.join(REPORTS_DIR, "phase2c_lgb_feature_ranks.csv")
 LGB_GROUP_STABILITY_CSV = os.path.join(REPORTS_DIR, "phase2c_lgb_group_stability.csv")
 RF_SHAP_STABILITY_CSV = os.path.join(REPORTS_DIR, "phase2b_rf_shap_stability.csv")
+
+# Import load_training_data from script 14 so the stratified sample matches script 10 row by row
+_SCRIPT14_PATH = os.path.join(BASE_DIR, "scripts", "14_train_phase2c_xgboost_fold.py")
+_spec14 = importlib.util.spec_from_file_location("train_phase2c_xgboost_fold", _SCRIPT14_PATH)
+_mod14 = importlib.util.module_from_spec(_spec14)
+_spec14.loader.exec_module(_mod14)
+load_training_data = _mod14.load_training_data
 
 
 def load_feature_groups():
@@ -68,53 +76,14 @@ def load_feature_groups():
     return cols_removable, cols_retained, cols_context_rep, cols_context_proc, feature_cols
 
 
-def load_training_data(feature_cols):
-    t0 = time.time()
-    qc_cols = [
-        'qc_lis_rain', 'qc_lis_frozen', 'qc_lis_forest', 'qc_lis_snow',
-        'qc_lis_high_veg', 'qc_lis_sat_limit', 'qc_lis_vwc_gt_5'
-    ]
-    meta_cols = ['pixel_id', 'target_d', 'spatial_fold', 'year']
-    all_load_cols = list(set(feature_cols + qc_cols + meta_cols))
-
-    dfs = []
-    for year in [2016, 2017, 2018]:
-        pq_path = os.path.join(TABLE_DIR, f"sar_modeling_table_{year}.parquet")
-        df_y = pd.read_parquet(pq_path, columns=all_load_cols)
-        qc_nw = (
-            (df_y['qc_lis_rain'] == 0) &
-            (df_y['qc_lis_frozen'] == 0) &
-            (df_y['qc_lis_forest'] == 0) &
-            (df_y['qc_lis_snow'] == 0) &
-            (df_y['qc_lis_high_veg'] == 0) &
-            (df_y['qc_lis_sat_limit'] == 0) &
-            (df_y['qc_lis_vwc_gt_5'] == 0) &
-            (~df_y['target_d'].isna())
-        )
-        dfs.append(df_y[qc_nw])
-
-    train_full = pd.concat(dfs, ignore_index=True)
-
-    # EXACT SAME stratified sampling as LightGBM
-    target_samples_per_pixel = 100
-    grouped = train_full.groupby('pixel_id')
-    sampled_indices = []
-    for pixel_id, group in grouped:
-        n_available = len(group)
-        if n_available <= target_samples_per_pixel:
-            sampled_indices.extend(group.index.tolist())
-        else:
-            sampled = group.sample(n=target_samples_per_pixel, random_state=42)
-            sampled_indices.extend(sampled.index.tolist())
-
-    train_sampled = train_full.loc[sampled_indices].copy().reset_index(drop=True)
-    print(f"Training data loaded: {len(train_sampled):,} rows in {time.time()-t0:.2f}s")
-    return train_sampled
-
-
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--suffix", type=str, default="_rows_aligned", help="Output filename suffix (default: _rows_aligned)")
+    args = parser.parse_args()
+    suffix = args.suffix
+
     t_start = time.time()
-    print("=== STARTING PHASE 2c XGBOOST EXACT TREESHAP & H4 EVALUATION ===")
+    print(f"=== STARTING PHASE 2c XGBOOST EXACT TREESHAP & H4 EVALUATION (suffix='{suffix}') ===")
 
     # Verification of prerequisite reference files
     if not os.path.exists(LGB_GROUP_STABILITY_CSV):
@@ -268,7 +237,7 @@ def main():
         'H4_Verdict': verdict_h4
     }]
     df_h4_eval = pd.DataFrame(h4_eval_records)
-    csv_h4_eval = os.path.join(REPORTS_DIR, "phase2c_xgboost_h4_evaluation.csv")
+    csv_h4_eval = os.path.join(REPORTS_DIR, f"phase2c_xgboost_h4_evaluation{suffix}.csv")
     df_h4_eval.to_csv(csv_h4_eval, index=False)
     print(f"Saved: {csv_h4_eval}")
 
@@ -285,17 +254,17 @@ def main():
                 'ranks_match': xgb_fold_orders[f].index(g_name) == lgb_fold_orders[f].index(g_name)
             })
     df_grp_ranks = pd.DataFrame(grp_records)
-    csv_grp_ranks = os.path.join(REPORTS_DIR, "phase2c_xgboost_group_ranks.csv")
+    csv_grp_ranks = os.path.join(REPORTS_DIR, f"phase2c_xgboost_group_ranks{suffix}.csv")
     df_grp_ranks.to_csv(csv_grp_ranks, index=False)
     print(f"Saved: {csv_grp_ranks}")
 
     # Save feature ranks CSV
-    csv_xgb_ranks = os.path.join(REPORTS_DIR, "phase2c_xgboost_feature_ranks.csv")
+    csv_xgb_ranks = os.path.join(REPORTS_DIR, f"phase2c_xgboost_feature_ranks{suffix}.csv")
     df_xgb_ranks.to_csv(csv_xgb_ranks, index=False)
     print(f"Saved: {csv_xgb_ranks}")
 
     # Markdown synthesis report (dynamically generated, ZERO hardcoded numbers)
-    md_report_path = os.path.join(REPORTS_DIR, "phase2c_xgboost_h4_report.md")
+    md_report_path = os.path.join(REPORTS_DIR, f"phase2c_xgboost_h4_report{suffix}.md")
     with open(md_report_path, "w", encoding="utf-8") as f:
         f.write("# Rapport d'Évaluation de l'Hypothèse H4 sous XGBoost\n\n")
 
@@ -303,17 +272,17 @@ def main():
         f.write("| Hyperparamètre | LightGBM (Décision 13) | XGBoost (Complément H4) | Commentaire / Alignement |\n")
         f.write("| :--- | :--- | :--- | :--- |\n")
         f.write("| Moteur d'exécution | LightGBM C++ API | XGBoost C++ API (`tree_method='hist'`) | CPU natif multithread |\n")
-        f.write("| Fonction d'objectif | `regression` (MSE) | `reg:squarederror` (MSE) | Objectifs mathématiquement identiques |\n")
-        f.write("| Métrique d'évaluation | `rmse` | `rmse` | Identique |\n")
-        f.write("| Nombre d'estimateurs | 300 boost rounds | 300 boost rounds | Identique |\n")
-        f.write("| Taux d'apprentissage | 0.05 | 0.05 | Identique |\n")
-        f.write("| Complexité des arbres | `num_leaves=63` (`max_depth=-1`) | `max_depth=6` ($2^6=64$ feuilles) | Alignement optimal $63 \\approx 64$ feuilles |\n")
-        f.write("| Sous-échantillonnage lignes | 0.80 (`subsample`) | 0.80 (`subsample`) | Identique |\n")
-        f.write("| Sous-échantillonnage colonnes | 0.80 (`colsample_bytree`) | 0.80 (`colsample_bytree`) | Identique |\n")
-        f.write("| Graines aléatoires | 42 + fold | 42 + fold | Identique pli par pli |\n")
-        f.write("| Données d'entraînement | 2016–2018 (stratifié 100 obs/px) | 2016–2018 (stratifié 100 obs/px) | Matrice identique (1 425 000 obs) |\n")
-        f.write("| Validation croisée | 5 blocs spatiaux (`spatial_fold` 0 à 4) | 5 blocs spatiaux (`spatial_fold` 0 à 4) | Partition spatiale identique |\n")
-        f.write("| Méthode SHAP | TreeSHAP exact (`pred_contrib=True`) | TreeSHAP exact (`pred_contribs=True`) | Algorithme de Lundberg exact |\n\n")
+        f.write("| Fonction d'objectif | `regression` (MSE) | `reg:squarederror` (MSE) | Objectifs mathématiquement équivalents |\n")
+        f.write("| Métrique d'évaluation | `rmse` | `rmse` | Même métrique |\n")
+        f.write("| Nombre d'estimateurs | 300 boost rounds | 300 boost rounds | Même nombre d'arbres |\n")
+        f.write("| Taux d'apprentissage | 0.05 | 0.05 | Même taux |\n")
+        f.write("| Complexité des arbres | `num_leaves=63` (`max_depth=-1`) | `max_depth=6` ($2^6=64$ feuilles) | $63 \\approx 64$ feuilles |\n")
+        f.write("| Sous-échantillonnage lignes | `subsample=0.8`, `subsample_freq=0` (inactif) | `subsample=0.8` (actif) | LightGBM a `subsample=0.8` mais `subsample_freq=0`, donc le sous-échantillonnage des lignes était inactif |\n")
+        f.write("| Sous-échantillonnage colonnes | 0.80 (`colsample_bytree`) | 0.80 (`colsample_bytree`) | Même fraction de colonnes |\n")
+        f.write("| Graines aléatoires | 42 + fold | 42 + fold | Même graine pli par pli |\n")
+        f.write(f"| Données d'entraînement | 2016–2018 (stratifié 100 obs/px) | 2016–2018 (stratifié 100 obs/px) | Même matrice ({len(train_df):,} obs) |\n")
+        f.write("| Validation croisée | 5 blocs spatiaux (`spatial_fold` 0 à 4) | 5 blocs spatiaux (`spatial_fold` 0 à 4) | Même partition spatiale |\n")
+        f.write("| Méthode SHAP | TreeSHAP exact (`pred_contrib=True`) | TreeSHAP exact (`pred_contribs=True`) | Algorithme de Lundberg exact, mêmes lignes d'évaluation |\n\n")
 
         f.write("## 2. Comparaison de l'Ordre des 4 Groupes Bloc par Bloc face à LightGBM\n\n")
         f.write("| Bloc Spatial | Ordre XGBoost | Ordre LightGBM (chargé dynamiquement) | Concordance |\n")
