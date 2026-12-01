@@ -1,0 +1,4 @@
+Run,Reference,Max_abs_daily_pixel_diff_TotalPrecip_kg_m2_s,Max_abs_daily_pixel_diff_TotalPrecip_mm_d,Date_max_TotalPrecip,Max_abs_daily_pixel_diff_Rainf_Snowf_kg_m2_s,Max_abs_daily_pixel_diff_Rainf_Snowf_mm_d,Date_max_Rainf_Snowf,P_annual_ENS_OL_mm,P_annual_DA_mm,Delta_P_annual_Rainf_Snowf_mm,TotalPrecip_annual_ENS_OL_mm,TotalPrecip_annual_DA_mm,Delta_TotalPrecip_annual_mm
+DA_nocdf,ENS_OL_2019,0.0,0.0,none,0.0,0.0,none,184.5959520680421,184.5959520680421,0.0,184.59595206287963,184.59595206287963,0.0
+DA_cdftrain,ENS_OL_2019,0.0,0.0,none,0.0,0.0,none,184.5959520680421,184.5959520680421,0.0,184.59595206287963,184.59595206287963,0.0
+DA_v2,ENS_OL_2019,0.0,0.0,none,0.0,0.0,none,184.5959520680421,184.5959520680421,0.0,184.59595206287963,184.59595206287963,0.0

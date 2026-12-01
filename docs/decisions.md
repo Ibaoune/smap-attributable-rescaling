@@ -306,4 +306,5 @@ Dans le cadre de l'adoption de la « version courte » de la Phase 3 (méthode, 
   3. Les incréments proposés issus des fichiers `anlys_incr`, en version nette ($W_{\text{prop}}$), positive ($W_+$), négative ($W_-$) et absolue ($W_{\text{abs}}$) ;
   4. L'écart proposé − appliqué ($W_{\text{prop}} - W_{\text{app}}$) pour chaque run DA.
 - **Hypothèse pré-enregistrée** : $W_{\text{app}} > 0$ pour les trois runs DA, et l'écart proposé − appliqué est le plus grand pour `DA-NoCDF`.
+- **Constat factuel (`reports/phase4_applied_water_2019.csv`, job SLURM `8473088`)** : $W_{\text{app}} > 0$ pour `DA-CDF-train` (`+32.707 mm/an`) et `DA-V2` (`+35.846 mm/an`), $W_{\text{app}} < 0$ pour `DA-NoCDF` (`-65.177 mm/an`), et l'écart proposé − appliqué est maximal en valeur absolue pour `DA-CDF-train` (`-37.336 mm/an`, contre `-26.629 mm/an` pour `DA-V2` et `-10.980 mm/an` pour `DA-NoCDF`) ; $R(\text{ENS\_OL}) = +69.466\text{ mm/an}$.
 - **Portée et statut** : Diagnostic post hoc non décisionnel de compréhension physique. **Le verdict de la Décision 16 ne change pas** (le verdict C3 non validé et le rejet de l'extension 2016–2020 restent définitifs).
