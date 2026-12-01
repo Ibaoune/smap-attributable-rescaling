@@ -1,0 +1,17 @@
+/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/12_evaluate_decision16.py:699: RuntimeWarning: Mean of empty slice
+  cov = np.nanmean((m_mod - np.nanmean(m_mod, axis=0)) * (m_obs - np.nanmean(m_obs, axis=0)), axis=0)
+/home/mohammad.elaabaribao/.conda/envs/smap-xai-audit/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/17_check_ascat_diagnostics.py:98: RuntimeWarning: Mean of empty slice
+  cov = np.nanmean((m_mod - np.nanmean(m_mod, axis=0)) * (m_obs - np.nanmean(m_obs, axis=0)), axis=0)
+/home/mohammad.elaabaribao/.conda/envs/smap-xai-audit/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/17_check_ascat_diagnostics.py:102: RuntimeWarning: invalid value encountered in divide
+  return np.where(denom > 0, cov / denom, np.nan)
+Traceback (most recent call last):
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/17_check_ascat_diagnostics.py", line 274, in <module>
+    main()
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/17_check_ascat_diagnostics.py", line 198, in main
+    assert diff_csv < TOL, f"{run} {pname}: script 12 {res12[pname]} vs CSV {row_csv[pname]}"
+           ^^^^^^^^^^^^^^
+AssertionError: DA_nocdf MAM: script 12 0.47197021350716184 vs CSV 0.4719671308994293
