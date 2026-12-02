@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/26_phase5_shap_group_definitions.py", line 322, in <module>
+    main()
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/26_phase5_shap_group_definitions.py", line 174, in main
+    assert err < 1e-6, f"Assertion CV I1 échouée pour {g}: {mean_i1} vs {rref['mean_importance']} (err={err:.3e})"
+           ^^^^^^^^^^
+AssertionError: Assertion CV I1 échouée pour context_representation: 0.04304972119205738 vs 0.0430510929362957 (err=1.372e-06)

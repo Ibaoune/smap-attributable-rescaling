@@ -1,0 +1,19 @@
+=== START Wed Dec  2 06:57:57 +01 2026 | JOB 8475005 | NODE slurm-compute-h22b5-u11-svn2 ===
+[INFO] Bloc 6 — 5 plis CV LightGBM (n_jobs=56)
+  Fold 0 (11.9s): I1=context_representation > removable > context_process > retained | I2=context_representation > removable > context_process > retained
+  Fold 1 (12.0s): I1=context_representation > removable > context_process > retained | I2=context_representation > removable > context_process > retained
+  Fold 2 (11.6s): I1=context_representation > removable > context_process > retained | I2=context_representation > removable > context_process > retained
+  Fold 3 (11.7s): I1=context_representation > removable > context_process > retained | I2=context_representation > removable > context_process > retained
+  Fold 4 (12.1s): I1=context_representation > removable > context_process > retained | I2=context_representation > removable > context_process > retained
+[ASSERT CV I1 OK] Reproduction exacte (< 1e-6) de reports/phase2c_lgb_group_stability.csv
+  Full 2019 Pop1_PreWilting_QC (n=3,660,799): I1=context_representation > removable > context_process > retained | I2=context_representation > removable > context_process > retained
+  Full 2019 Pop2_Specific_Assimilable_V2 (n=2,848,005): I1=removable > context_representation > context_process > retained | I2=context_representation > removable > context_process > retained
+  Full 2019 Pop3_Common7_Dec15 (n=1,521,751): I1=removable > context_representation > context_process > retained | I2=context_representation > removable > context_process > retained
+  Full 2019 Pop4_Common2_V2_B2train (n=2,438,155): I1=removable > context_representation > context_process > retained | I2=context_representation > removable > context_process > retained
+  Full 2020 Pop1_PreWilting_QC (n=3,976,522): I1=context_representation > removable > context_process > retained | I2=context_representation > removable > context_process > retained
+  Full 2020 Pop2_Specific_Assimilable_V2 (n=2,808,751): I1=removable > context_representation > context_process > retained | I2=context_representation > removable > context_process > retained
+  Full 2020 Pop3_Common7_Dec15 (n=1,555,724): I1=removable > context_representation > context_process > retained | I2=context_representation > removable > context_process > retained
+  Full 2020 Pop4_Common2_V2_B2train (n=2,451,049): I1=removable > context_representation > context_process > retained | I2=context_representation > removable > context_process > retained
+[OK] Écrit : /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase5_shap_group_definitions.csv (56 lignes) en 123.9s
+[OK] Écrit : /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase5_shap_group_definitions_report.md
+=== END Wed Dec  2 07:00:08 +01 2026 ===

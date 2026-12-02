@@ -1,0 +1,7 @@
+=== START Wed Dec  2 01:08:53 +01 2026 | JOB 8473315 | NODE slurm-compute-h21b5-u10-svn1 ===
+[INFO] Bloc 6 — 5 plis CV LightGBM (n_jobs=12)
+  Fold 0 (24.4s): I1=context_representation > removable > context_process > retained | I2=context_representation > removable > context_process > retained
+  Fold 1 (24.0s): I1=context_representation > removable > context_process > retained | I2=context_representation > removable > context_process > retained
+  Fold 2 (23.7s): I1=context_representation > removable > context_process > retained | I2=context_representation > removable > context_process > retained
+  Fold 3 (24.6s): I1=context_representation > removable > context_process > retained | I2=context_representation > removable > context_process > retained
+  Fold 4 (24.8s): I1=context_representation > removable > context_process > retained | I2=context_representation > removable > context_process > retained
