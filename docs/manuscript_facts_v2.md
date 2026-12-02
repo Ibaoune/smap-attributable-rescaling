@@ -202,6 +202,36 @@ Sources : `git log --reverse --format="%h | %ai | %s"` et `sacct -u $USER --star
 | Contrôle modèle sauvegardé sur 2020 | Oui | `5b7f2ac` | `2026-11-23 21:09:01` | `8373784`, `8373851` (`sar_chk_saved_mod`) | `19:41:50` ; `19:44:51` – `19:54:15` | Vérification de reproductibilité du modèle sauvegardé sur 2020. |
 | Analyses post hoc sur 2020 (après ouverture) | Oui (post hoc) | `d911128`, `d2269bb`, `acfbd0c`, `d8fc969`, `153e4c0` | `2026-11-30` à `2026-12-02` | `8464663`, `8473240`, `8473178`/`8475004`, `8475005`, `8475061` | Post `2026-11-30` | `V2_sansEtat`, Blocs 4, 5, 6 et 9 (tous pré-enregistrés avant exécution). |
 
+### 8.1 Complément (Phase 6 — Bloc D2) : tag Git `decision15-pre2020` et comparaison avec `c5c2318`
+
+Sources : `git show --stat decision15-pre2020`, `git cat-file -p decision15-pre2020`, `git merge-base --is-ancestor decision15-pre2020 HEAD`, `git diff decision15-pre2020 c5c2318`.
+- **Type et cible du tag** : tag léger pointant directement vers le commit **`16f8651ccd2bd531cd448337a8dcf843781cb2b1`** (`parent = e4dfad6fd9e0d02c3db80db01f230ed8c0a24654`, même parent que `c5c231882b72e710af23fb38ace51cc4d0f6a78b`).
+- **Horodatage (`author` et `committer`)** : **`2026-11-23 18:55:38 +0100`** (`1795456538 +0100`), soit antérieur de `8 min 12 s` au premier job SLURM du test 2020 (`8372828`, `19:03:50`) et de `18 min 13 s` au démarrage du job final `8373104` (`19:13:51`).
+- **Statut vis-à-vis de `HEAD`** : `git merge-base --is-ancestor decision15-pre2020 HEAD` retourne le code de sortie **`1` (faux)** — le commit `16f8651` n'est **pas** un ancêtre de la branche `main` actuelle (`HEAD`), alors que `c5c2318` (même message et même parent `e4dfad6`, horodaté `2026-11-23 19:27:49 +0100`) figure sur l'historique linéaire de `main`.
+- **Sortie `git show --stat decision15-pre2020`** :
+  - `docs/decisions.md` : `+5 / -1` (`6` lignes modifiées)
+  - `figures/evaluation/F9_shap_fold_stability.png` : binaire (`305680 -> 349863` octets)
+  - `figures/evaluation/en/F9_shap_fold_stability_en.png` : binaire (`311832 -> 342470` octets)
+  - `scripts/10_train_phase2c_lightgbm.py` : `+10 / -2` (`12` lignes modifiées)
+  - Total : `4 files changed, 15 insertions(+), 3 deletions(-)`.
+- **Diff intégral du contenu entre `decision15-pre2020` (`16f8651`) et `c5c2318` (`git diff decision15-pre2020 c5c2318`)** :
+  - `1 file changed, 1 insertion(+)` ; aucune différence dans `docs/decisions.md` ni dans les figures `F9`.
+  - Unique ligne ajoutée dans `scripts/10_train_phase2c_lightgbm.py` (ligne 56) :
+    ```diff
+    diff --git a/scripts/10_train_phase2c_lightgbm.py b/scripts/10_train_phase2c_lightgbm.py
+    index 8f31b81..4715f88 100644
+    --- a/scripts/10_train_phase2c_lightgbm.py
+    +++ b/scripts/10_train_phase2c_lightgbm.py
+    @@ -53,6 +53,7 @@ import shap
+     # Paths (Relative to repository root)
+     BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+     TABLE_DIR = os.path.join(BASE_DIR, "data", "processed", "modeling_table")
+    +INTERIM_DIR = os.path.join(BASE_DIR, "data", "interim")
+     STATIC_FILE = os.path.join(BASE_DIR, "data", "interim", "static", "static_predictors.nc")
+     CONFIG_PREDICTORS = os.path.join(BASE_DIR, "configs", "predictors.yaml")
+     REPORTS_DIR = os.path.join(BASE_DIR, "reports")
+    ```
+
 ---
 
 ## 9. Composantes de stock d'eau et conventions d'agrégation spatiale
