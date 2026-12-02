@@ -1,0 +1,29 @@
+=== Running anti-hardcoded limits pytest suite ===
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.1.1, pluggy-1.6.0 -- /home/mohammad.elaabaribao/.conda/envs/smap-xai-audit/bin/python
+cachedir: .pytest_cache
+rootdir: /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+tests/test_figures_no_hardcoded_limits.py::test_no_hardcoded_limits_in_figures_script PASSED [ 33%]
+tests/test_phase5_figures_no_hardcoded.py::test_no_hardcoded_axis_or_color_limits[/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/13_figures_da_pilot.py] PASSED [ 66%]
+tests/test_phase5_figures_no_hardcoded.py::test_no_hardcoded_axis_or_color_limits[/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/28_phase5_publication_figures.py] PASSED [100%]
+
+============================== 3 passed in 0.07s ===============================
+=== Generating Bloc 9 publication figures ===
+[9a] Generating F17_offline_tradeoff_2020.png ...
+[OK] Wrote /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase5_fig_9a_tradeoff_2020.csv (20 rows)
+[OK] Saved /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/figures/phase5/en/F17_offline_tradeoff_2020.png
+[9b] Generating F18_monthly_water_budget_2019.png ...
+[OK] Wrote /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase5_fig_9b_monthly_budget_2019.csv (52 rows)
+[OK] Saved /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/figures/phase5/en/F18_monthly_water_budget_2019.png
+[9c] Generating F19_bouregreg_hydrographs_log_ensol_2019.png ...
+[OK] Wrote /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase5_fig_9c_hydrographs_2019.csv (1095 rows)
+[ASSERT OK] Fig 9c streamflow metrics match /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase4_ens_ol_2019_streamflow.csv (max_diff=1.421e-14 <= 1e-09)
+[OK] Saved /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/figures/phase5/en/F19_bouregreg_hydrographs_log_ensol_2019.png
+[9d] Generating F20_domain_map_basins_gmia.png ...
+[OK] Wrote /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase5_fig_9d_domain_stations.csv (12 rows)
+[OK] Wrote /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase5_fig_9d_basins_summary.csv (3 rows)
+[OK] Saved /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/figures/phase5/en/F20_domain_map_basins_gmia.png
+[DONE] All 4 Phase 5 publication figures and backing CSVs generated successfully.
