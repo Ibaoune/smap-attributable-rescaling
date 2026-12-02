@@ -1,0 +1,6 @@
+[CHECK] Alignement 4 coins LIS -> centre HyMAP : max_lat_err=1.907e-06 deg, max_lon_err=3.052e-05 deg
+[OK] b_l_chafia: 133 mailles HyMAP | A_sph=3432.10 km2 | A_grarea=3333.35 km2 | HYMAP_drain_area=3341.60 km2 | nœuds LIS touchés=180 (non_land=0)
+[OK] b_s_jabeur: 121 mailles HyMAP | A_sph=3132.82 km2 | A_grarea=3130.55 km2 | HYMAP_drain_area=3138.52 km2 | nœuds LIS touchés=170 (non_land=0)
+[OK] b_a_loudah: 26 mailles HyMAP | A_sph=671.53 km2 | A_grarea=695.85 km2 | HYMAP_drain_area=697.55 km2 | nœuds LIS touchés=41 (non_land=0)
+[OK] Écrit : /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/data/interim/bouregreg_upstream_masks.nc
+[OK] Écrit : /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase4_bouregreg_masks_summary.csv

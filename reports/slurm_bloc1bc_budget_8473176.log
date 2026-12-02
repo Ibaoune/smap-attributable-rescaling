@@ -1,0 +1,16 @@
+=== START Wed Dec  2 01:01:30 +01 2026 | JOB 8473176 | NODE slurm-compute-h22b5-u32-svn3 ===
+[CHECK TILE ORDER OL_p1] r(C-order)=0.999919 | r(F-order)=-0.087007
+[CHECK TILE ORDER ENS_OL] r(n_land,20)=0.997749 | r(20,n_land)=0.090221
+[INFO] Lecture flux 2019 : OL_p1
+[INFO] Lecture restarts 2019 : OL_p1 (n_ensem=1)
+[INFO] Lecture flux 2019 : ENS_OL_2019
+[INFO] Lecture restarts 2019 : ENS_OL_2019 (n_ensem=20)
+[INFO] Lecture flux 2019 : DA_nocdf
+[INFO] Lecture restarts 2019 : DA_nocdf (n_ensem=20)
+[INFO] Lecture incréments proposés : DA_nocdf
+[INFO] Lecture flux 2019 : DA_cdftrain
+[INFO] Lecture restarts 2019 : DA_cdftrain (n_ensem=20)
+[INFO] Lecture incréments proposés : DA_cdftrain
+[INFO] Lecture flux 2019 : DA_v2
+[INFO] Lecture restarts 2019 : DA_v2 (n_ensem=20)
+[INFO] Lecture incréments proposés : DA_v2

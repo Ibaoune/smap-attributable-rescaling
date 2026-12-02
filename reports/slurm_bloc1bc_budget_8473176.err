@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/22_applied_water_bouregreg_and_components.py", line 622, in <module>
+    main()
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/22_applied_water_bouregreg_and_components.py", line 535, in main
+    merged = df_e2a.merge(df_dom, on=["period", "run"], suffixes=("_ref", "_new"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammad.elaabaribao/.conda/envs/smap-xai-audit/lib/python3.11/site-packages/pandas/core/frame.py", line 12902, in merge
+    return merge(
+           ^^^^^^
+  File "/home/mohammad.elaabaribao/.conda/envs/smap-xai-audit/lib/python3.11/site-packages/pandas/core/reshape/merge.py", line 385, in merge
+    op = _MergeOperation(
+         ^^^^^^^^^^^^^^^^
+  File "/home/mohammad.elaabaribao/.conda/envs/smap-xai-audit/lib/python3.11/site-packages/pandas/core/reshape/merge.py", line 1018, in __init__
+    ) = self._get_merge_keys()
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammad.elaabaribao/.conda/envs/smap-xai-audit/lib/python3.11/site-packages/pandas/core/reshape/merge.py", line 1633, in _get_merge_keys
+    left_keys.append(left._get_label_or_level_values(lk))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammad.elaabaribao/.conda/envs/smap-xai-audit/lib/python3.11/site-packages/pandas/core/generic.py", line 1764, in _get_label_or_level_values
+    raise KeyError(key)
+KeyError: 'period'

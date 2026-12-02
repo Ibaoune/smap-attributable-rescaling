@@ -1,0 +1,4 @@
+station_id,outlet_row_hymap,outlet_col_hymap,n_cells_hymap,area_hymap_sph_km2,area_hymap_grarea_km2,area_hymap_drain_area_km2,aire_hymap_pairing_csv_km2,aire_officielle_p1_km2,n_nodes_lis_touch_gt0,n_nodes_lis_ge2_corners,n_nodes_lis_interior_4_corners,n_nodes_lis_non_land,area_lis_adjoint_sph_km2,area_lis_binary_ge2_sph_km2
+b_l_chafia,75,71,133,3432.0986163697917,3333.348864,3341.599488,3341.599609375,,180,143,89,0,3432.0986163697917,3690.3251758039787
+b_s_jabeur,71,71,121,3132.820198260317,3130.554112,3138.51904,3138.51904296875,,170,134,75,0,3132.8201982603173,3469.3657212374405
+b_a_loudah,70,64,26,671.5274578463785,695.85088,697.55168,697.5516967773438,,41,33,13,0,671.5274578463784,852.256555325429
