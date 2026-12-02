@@ -1,0 +1,13 @@
+[OK] Wrote /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase5_facts_v2_prep_counts_2016_2020.csv
+           year  smap_h5_files  parquet_total_obs  base_qc_nonwilt_obs_all  raw_smap_full_qc_assimilable_obs  train_strat100_obs
+           2016            364            4042383                  3870713                           1976296              476987
+           2017            365            4188499                  4007400                           1852817              494772
+           2018            365            3909540                  3710526                           2081044              453241
+           2019            332            3815354                  3660799                           1912072                   0
+           2020            366            4135833                  3976522                           2094747                   0
+Total_2016_2020           1792           20091609                 19225960                           9916976             1425000
+[OK] Wrote /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase5_facts_v2_b2train_cdf_summary.csv
+[INFO] B2-train OBS attrs: {'missing_value': '-9999.0', 'temporal_resolution_CDF': '12', 'title': 'Land Data Toolkit (LDT) output', 'institution': 'NASA GSFC Hydrological Sciences Laboratory', 'history': 'created on date: 2026-11-23T13:19:17.497', 'references': 'Arsenault_etal_GMD_2018, Kumar_etal_EMS_2006', 'comment': 'website: http://lis.gsfc.nasa.gov/'}
+[INFO] B2-train MOD attrs: {'missing_value': '-9999.0', 'temporal_resolution_CDF': '12', 'title': 'Land Data Toolkit (LDT) output', 'institution': 'NASA GSFC Hydrological Sciences Laboratory', 'history': 'created on date: 2026-11-23T13:20:55.230', 'references': 'Arsenault_etal_GMD_2018, Kumar_etal_EMS_2006', 'comment': 'website: http://lis.gsfc.nasa.gov/'}
+[OK] Wrote /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase5_facts_v2_hyperparams.csv (324 rows)
+[DONE] Bloc D factual extraction completed.
