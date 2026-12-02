@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/27_phase4_closure_diagnostics.py", line 449, in <module>
+    main()
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/27_phase4_closure_diagnostics.py", line 354, in main
+    sm_pert_txt = _read_txt(os.path.join(WORKSPACE, "data/pert_package/noahmp_sm_pertattribs.txt"))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/27_phase4_closure_diagnostics.py", line 351, in _read_txt
+    with open(p, "r") as f:
+         ^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/data/pert_package/noahmp_sm_pertattribs.txt'

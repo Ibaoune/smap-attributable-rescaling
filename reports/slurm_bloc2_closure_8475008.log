@@ -1,0 +1,5 @@
+=== START Wed Dec  2 07:02:57 +01 2026 | JOB 8475008 | NODE slurm-compute-h21a8-u3-svn2 ===
+[CHECK PRECIP JAN] nostpert vs ENS_OL: max_pixel_diff=0.000e+00 kg/m2/s, dP_jan=+0.000000 mm
+[ASSERT ENS_OL JAN OK] R(ENS_OL_2019 jan) = +4.209326 mm | R(ENS_OL_nostpert jan) = +0.331732 mm
+[ASSERT OL_p1 ANNUAL OK] R(OL_p1 2019) = +4.847966 mm/an (vs ENS_OL_2019 +69.466189 mm/an)
+[OK] Écrit : /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase4_closure_diagnostics_2019.csv (16 lignes)

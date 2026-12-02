@@ -1,0 +1,458 @@
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+At line 298 of file ../core/LIS_lsmMod.F90 (unit = 14)
+Fortran runtime error: Cannot open file 'none': No such file or directory
+
+Error termination. Backtrace:
+#0  0x14c01eb5d165 in already_open
+#0  0x14b1c3c5e165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x15115cb5b165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x1521c58f3165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x14ded6ae1165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x154742359165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x14782888c165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x14d6fb617165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x154fa7c19165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x150bb02d7165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x14d955bf3165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x1474a620f165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x145b17a8b165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x145ecbf91165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x14bc37988165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x15267040e165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x149273245165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x14e11c973165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x147a1d54b165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x14b21a343165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x14d141e99165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x145f2b434165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x1545e0b53165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x14c4955bd165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#0  0x14dd934ca165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x147178df7165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#0  0x1517a04c7165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#1  0x5ebe33 in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#4  0x626c88 in ???
+#1  0x5ebe33 in ???
+#3  0xe66ae4 in ???
+#2  0x634128 in ???
+#2  0x634128 in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x154fa7032864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#5  0x40cdb5 in ???
+#6  0x14b1c3077864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x154741772864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x145ecb3aa864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x14d6faa30864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x1474a5628864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x14927265e864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x147827ca5864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x147a1c964864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x15266f827864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x1521c4d0c864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x15179f8e0864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x14d1412b2864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x14d95500c864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x145f2a84d864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x14e11bd8c864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x14bc36da1864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x145b16ea4864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x14ded5efa864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x150baf6f0864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x15115bf74864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x14b21975c864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x1545dff6c864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x14c4949d6864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x147178210864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x14dd928e3864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+	at ../../../libgfortran/io/open.c:742
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x14c01df76864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#0  0x15082a63d165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x150829a56864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#0  0x1514d3aab165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x1514d2ec4864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#0  0x15507e075165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x15507d48e864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#0  0x14f2df674165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x14f2dea8d864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+#0  0x148824b0c165 in already_open
+	at ../../../libgfortran/io/open.c:742
+#1  0x5ebe33 in ???
+#2  0x634128 in ???
+#3  0xe66ae4 in ???
+#4  0x626c88 in ???
+#5  0x40cdb5 in ???
+#6  0x148823f25864 in ???
+#7  0x40cefd in ???
+#8  0xffffffffffffffff in ???
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-slurm-compute-h22b5-u32-svn3-1208679@1,30] Exit code:    2
+--------------------------------------------------------------------------
+
+real	0m5.680s
+user	0m14.883s
+sys	0m29.004s
