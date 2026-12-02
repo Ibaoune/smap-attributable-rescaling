@@ -1,0 +1,18 @@
+=== START Wed Dec  2 06:58:03 +01 2026 | JOB 8475004 | NODE slurm-compute-h21a5-u10-svn3 ===
+[INFO] Bloc 5 ML_noState | n_jobs=16 | n_features=56
+[INFO] Échantillon d'entraînement prêt : 1,425,000 lignes (14,250 pixels) en 32.6s
+  Fold 0: RMSE=0.02653, r=0.88580, Bias=-0.00278 | I1: removable > seasonality_doy > retained | I2: removable > seasonality_doy > retained (18.8s)
+  Fold 1: RMSE=0.02760, r=0.88639, Bias=-0.00098 | I1: removable > seasonality_doy > retained | I2: removable > seasonality_doy > retained (18.3s)
+  Fold 2: RMSE=0.02753, r=0.85726, Bias=+0.00186 | I1: removable > seasonality_doy > retained | I2: removable > seasonality_doy > retained (18.4s)
+  Fold 3: RMSE=0.02630, r=0.87421, Bias=-0.00189 | I1: removable > retained > seasonality_doy | I2: removable > seasonality_doy > retained (18.2s)
+  Fold 4: RMSE=0.02775, r=0.85747, Bias=+0.00230 | I1: removable > seasonality_doy > retained | I2: removable > seasonality_doy > retained (18.5s)
+[OK] Modèle complet ML_noState entraîné et sauvegardé (/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/data/interim/lgb_model_ml_nostate_2016_2018.txt) en 7.7s
+[INFO] Chargement TreeSHAP ML_noState en cache (/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/data/interim/lgb_contrib_ml_nostate_2019.npy)...
+[ASSERT Lundberg ML_noState OK] 2019: max_err=4.222e-09 (7.8s)
+[ASSERT Pop3_Common7 & Pop4_Common2 OK] 2019: c7=1,521,751, c2=2,438,155
+[INFO] Chargement TreeSHAP ML_noState en cache (/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/data/interim/lgb_contrib_ml_nostate_2020.npy)...
+[ASSERT Lundberg ML_noState OK] 2020: max_err=3.540e-09 (5.6s)
+[ASSERT Pop3_Common7 & Pop4_Common2 OK] 2020: c7=1,555,724, c2=2,451,049
+[OK] Écrit : /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase5_ml_nostate_cv.csv, /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase5_ml_nostate_group_ranks.csv, /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase5_ml_nostate_pred_d_metrics.csv, /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase5_ml_nostate_metrics.csv en 205.6s
+[OK] Écrit : /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase5_ml_nostate_report.md
+=== END Wed Dec  2 07:01:59 +01 2026 ===

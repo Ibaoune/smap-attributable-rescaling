@@ -1,0 +1,22 @@
+scope,n_obs,group,I1_sum_mean_abs,rank_I1,I2_mean_abs_sum,rank_I2,order_I1,order_I2
+CV_fold_0,25000,removable,0.06790996605956348,1,0.02814694975571356,1,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+CV_fold_0,25000,retained,0.019620268946829514,3,0.013347229168769036,3,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+CV_fold_0,25000,seasonality_doy,0.022291640498448496,2,0.016143097010730998,2,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+CV_fold_1,25000,removable,0.06795556359001635,1,0.028683273825641138,1,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+CV_fold_1,25000,retained,0.01962038499448359,3,0.012921731087372384,3,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+CV_fold_1,25000,seasonality_doy,0.021881334997073218,2,0.016061818518996983,2,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+CV_fold_2,25000,removable,0.06890704180598001,1,0.025193576998738882,1,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+CV_fold_2,25000,retained,0.02008567052361135,3,0.01287740501203426,3,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+CV_fold_2,25000,seasonality_doy,0.021994105728869142,2,0.016115086091246907,2,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+CV_fold_3,25000,removable,0.06539920475173824,1,0.02452503743068567,1,removable > retained > seasonality_doy,removable > seasonality_doy > retained
+CV_fold_3,25000,retained,0.021355908757171038,2,0.014326072035705772,3,removable > retained > seasonality_doy,removable > seasonality_doy > retained
+CV_fold_3,25000,seasonality_doy,0.02098356577181762,3,0.01532596450374715,2,removable > retained > seasonality_doy,removable > seasonality_doy > retained
+CV_fold_4,25000,removable,0.059563077727675544,1,0.020915577719961567,1,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+CV_fold_4,25000,retained,0.02002410546373181,3,0.013305484034675888,3,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+CV_fold_4,25000,seasonality_doy,0.02336170360688401,2,0.016915934786305115,2,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+Full_model_2019,3660799,removable,0.0637914346218525,1,0.024680746284062128,1,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+Full_model_2019,3660799,retained,0.021630839980896915,3,0.014725289789344663,3,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+Full_model_2019,3660799,seasonality_doy,0.022962413279337075,2,0.016113512717399622,2,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+Full_model_2020,3976522,removable,0.06446688277457302,1,0.024968909297922233,1,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+Full_model_2020,3976522,retained,0.020276148090530636,3,0.013698786592185215,3,removable > seasonality_doy > retained,removable > seasonality_doy > retained
+Full_model_2020,3976522,seasonality_doy,0.022332585166253208,2,0.01682853851778752,2,removable > seasonality_doy > retained,removable > seasonality_doy > retained
