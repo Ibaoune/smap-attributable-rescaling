@@ -1,0 +1,141 @@
+# Phase 6 — Closure Diagnostics Configuration (post hoc, non-decisional)
+# All thresholds, dates, tolerances, and paths are read from this config or
+# from existing repository/P1 configs and CSVs (no hardcoded numbers in scripts).
+
+slurm:
+  account: "empowermed-ahl6xm8o7mg-DEFAULT-CPU"
+  partition: "compute"
+  python: "/home/mohammad.elaabaribao/.conda/envs/smap-xai-audit/bin/python"
+
+paths:
+  workspace: "/home/mohammad.elaabaribao/lustre/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling"
+  p1_dir: "/home/mohammad.elaabaribao/lustre/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/NoahMP_Morocco"
+  reports_phase6: "reports/phase6"
+  figures_phase6_en: "figures/phase6/en"
+  docs_dir: "docs"
+  logs_dir: "logs"
+  bouregreg_masks_nc: "data/interim/bouregreg_upstream_masks.nc"
+  bouregreg_masks_summary_csv: "reports/phase4_bouregreg_masks_summary.csv"
+  static_predictors_nc: "data/interim/static/static_predictors.nc"
+  mswep_2019_nc: "data/interim/mswep/mswep_northmor_2019.nc"
+  lis_input_nc: "data/lis_input/lis_input_NorthMor_5km.nc"
+  soilparm_tbl: "data/land_params/noahmp401_parms/SOILPARM.TBL"
+  sm_attribs_txt: "data/pert_package/noahmp_sm_attribs.txt"
+  smap_pertattribs_txt: "data/pert_package/smap_pertattribs.txt"
+  setsoilm_f90: "src/lisf/lis/surfacemodels/land/noahmp.4.0.1/da_soilm/noahmp401_setsoilm.F90"
+  qcsoilm_f90: "src/lisf/lis/surfacemodels/land/noahmp.4.0.1/da_soilm/noahmp401_qcsoilm.F90"
+  lis_lsmmod_f90: "src/lisf/lis/core/LIS_lsmMod.F90"
+  lis_readconfig_f90: "src/lisf/lis/core/LIS_readConfig.F90"
+
+assertions:
+  default_atol: 1.0e-6
+  blocC_streamflow_atol: 1.0e-9
+
+constants:
+  seconds_per_day: 86400.0
+  mm_per_m: 1000.0
+  soil_layer_thicknesses_m: [0.1, 0.3, 0.6, 1.0]
+  wilting_qc_offset_m3m3: 0.02
+  smap_valid_min_m3m3: 0.01
+  smap_valid_max_m3m3: 1.0
+  undef_threshold: -9000.0
+  n_ensem_da: 20
+
+dates:
+  pilot_year: 2019
+  eval_years: [2019, 2020]
+  posthoc_years: [2020]
+  full_2019_start: "2019-01-01"
+  full_2019_end: "2019-12-31"
+  feb_dec_2019_start: "2019-02-01"
+  feb_dec_2019_end: "2019-12-31"
+  smap_gap_2019_start: "2019-06-20"
+  smap_gap_2019_end: "2019-07-22"
+  smap_gap_calendar_start_mmdd: "06-20"
+  smap_gap_calendar_end_mmdd: "07-22"
+
+seasons:
+  DJF: [12, 1, 2]
+  MAM: [3, 4, 5]
+  JJA: [6, 7, 8]
+  SON: [9, 10, 11]
+
+blocC:
+  stations_all: ["b_l_chafia", "b_s_jabeur", "b_a_loudah"]
+  stations_no_ain_loudah: ["b_l_chafia", "b_s_jabeur"]
+  runs: ["OL_p1", "ENS_OL_2019", "DA_nocdf", "DA_cdftrain", "DA_v2"]
+  c3_kge_margin: 0.05
+  ref_d16_kge_csv: "reports/phase4_decision16_streamflow_kge.csv"
+  ref_ensol_csv: "reports/phase4_ens_ol_2019_streamflow.csv"
+  ref_missing_days_csv: "reports/phase4_missing_streamflow_days_2019.csv"
+  ref_fig19_csv: "reports/phase5_fig_9c_hydrographs_2019.csv"
+  ref_budget_csv: "reports/phase4_budget_components_2019.csv"
+  # Regime parameters matching NoahMP_Morocco/experiments/NorthMor/h4_h7_evaluation/revision/scripts/rev_h6_h7.py verbatim
+  p1_regime:
+    wet_months: [10, 11, 12, 1, 2, 3, 4, 5]
+    jjas_months: [6, 7, 8, 9]
+    jja_months: [6, 7, 8]
+    high_quantiles: [75, 90, 95]
+    low_exc_percentile: 5.0
+    dry_thresholds_m3s: [0.0, 0.01, 0.10, 0.50, 1.00]
+    recession_q_min_m3s: 0.1
+    recession_p_max_mmd: 1.0
+    recession_min_days: 5
+    recession_r2_obs_min: 0.80
+    recession_alpha_obs_min: 1.0e-4
+    recession_r2_sim_min: 0.70
+    recession_tau_very_long_d: 200.0
+    bn_dq_min: 1.0e-4
+    bn_qbar_min: 0.1
+    bn_min_points: 15
+
+blocB:
+  stations: ["b_l_chafia", "b_s_jabeur", "b_a_loudah"]
+  da_runs: ["DA_nocdf", "DA_cdftrain", "DA_v2"]
+  all_runs: ["OL_p1", "ENS_OL_2019", "DA_nocdf", "DA_cdftrain", "DA_v2"]
+  ref_applied_water_csv: "reports/phase4_applied_water_bouregreg_2019.csv"
+  ref_budget_components_csv: "reports/phase4_budget_components_2019.csv"
+  top_events_count: 15
+  figure_pad_frac: 0.10
+  figure_dpi: 300
+
+blocE:
+  da_runs: ["DA_nocdf", "DA_cdftrain", "DA_v2"]
+  stations: ["b_l_chafia", "b_s_jabeur", "b_a_loudah"]
+  ref_innov_annual_csv: "reports/phase4_decision16_innovations.csv"
+  ref_innov_seasonal_csv: "reports/phase4_decision16_fig_f15_innovations.csv"
+  min_obs_pixel_var: 2
+
+blocF:
+  ref_closure_csv: "reports/phase4_closure_diagnostics_2019.csv"
+  ref_applied_domain_csv: "reports/phase4_applied_water_2019.csv"
+  bound_eps_exact: 1.0e-5
+  bound_eps_near: 1.0e-3
+  noahmp_max_margin_m3m3: 0.02
+
+blocA:
+  ref_offline_pop_csv: "reports/phase5_offline_populations.csv"
+  ref_ml_nostate_csv: "reports/phase5_ml_nostate_metrics.csv"
+  methods_report:
+    - "B0_Raw"
+    - "B1_Climatology"
+    - "B2_train_CDF"
+    - "LGB_V1_Removable"
+    - "LGB_V2_Rem_ContextRep"
+    - "LGB_V3_Rem_AllContext"
+    - "ML_Full"
+    - "V2_sansEtat"
+    - "V2_MLnoState"
+  # B2_CDF_Legacy is also computed internally solely to construct Pop3_Common7_Dec15
+  common7_methods:
+    - "B0_Raw"
+    - "B1_Climatology"
+    - "B2_CDF_Legacy"
+    - "B2_train_CDF"
+    - "LGB_V1_Removable"
+    - "LGB_V2_Rem_ContextRep"
+    - "LGB_V3_Rem_AllContext"
+  min_obs_pixel_corr: 10
+  min_obs_pooled_corr: 10
+  dist_wilt_bins_m3m3: [-0.50, 0.00, 0.02, 0.05, 0.10, 0.20, 1.00]
+  dist_wilt_labels: ["<0.00", "[0.00,0.02)", "[0.02,0.05)", "[0.05,0.10)", "[0.10,0.20)", ">=0.20"]
