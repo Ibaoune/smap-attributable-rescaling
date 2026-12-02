@@ -1,0 +1,3 @@
+[ASSERT OK] Bloc C reproduction passed (< 1e-09): max_diff_d16=1.421e-14, max_diff_ens=1.421e-14
+[ASSERT OK] OL_p1 daily basin precipitation verified against phase4_budget_components_2019.csv (< 1e-06).
+[DONE] Phase 6 Bloc C completed cleanly. Outputs in /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase6
