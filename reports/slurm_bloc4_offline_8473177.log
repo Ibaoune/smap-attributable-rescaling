@@ -1,0 +1,5 @@
+=== START Wed Dec  2 01:01:30 +01 2026 | JOB 8473177 | NODE slurm-compute-h21b5-u10-svn1 ===
+
+=== Traitement année 2019 ===
+Year 2019: n_base_qc = 3,660,799
+[ASSERT Lundberg OK] 2019: max_err=5.829e-16

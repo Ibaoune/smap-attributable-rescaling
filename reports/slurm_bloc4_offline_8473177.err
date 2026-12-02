@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/23_phase5_offline_benchmark.py", line 607, in <module>
+    main()
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/23_phase5_offline_benchmark.py", line 498, in main
+    assert got["n_obs"] == int(rref["n_assimilable"]), (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Assertion n_obs échouée (2019 Pop2_Specific_Assimilable B2_train_CDF): 2787536 != 2787534
