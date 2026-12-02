@@ -1,0 +1,16 @@
+[CHECK GLEAM] Version=4.3a, shape=(365, 62, 92), max_diff_vs_raw=0.0e+00
+[GLEAM b_l_chafia] cells_intersect=55, always_valid=55, cov_min=1.000000, cov_mean=1.000000, ET_ann_area=350.115 mm, diff(area-frac)=+0.0333 mm
+[GLEAM b_s_jabeur] cells_intersect=53, always_valid=53, cov_min=1.000000, cov_mean=1.000000, ET_ann_area=318.875 mm, diff(area-frac)=+0.0056 mm
+[GLEAM b_a_loudah] cells_intersect=15, always_valid=15, cov_min=1.000000, cov_mean=1.000000, ET_ann_area=291.951 mm, diff(area-frac)=-0.0083 mm
+[INFO] Lecture flux LIS_HIST 2019 : OL_p1
+[INFO] Lecture flux LIS_HIST 2019 : ENS_OL_2019
+[INFO] Lecture flux LIS_HIST 2019 : DA_nocdf
+[INFO] Lecture flux LIS_HIST 2019 : DA_cdftrain
+[INFO] Lecture flux LIS_HIST 2019 : DA_v2
+[ASSERT OK] 5 runs x 3 bassins (ET & P annuels) vs /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase4_budget_components_2019.csv : max_err=5.684e-14 <= 1e-06
+[ASSERT OK] 4 runs d'ensemble x 3 bassins x 12 mois vs /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase4_applied_water_bouregreg_2019.csv : max_err=7.105e-15 <= 1e-06
+[OBS b_l_chafia] A_grarea=3333.35 km2 | Q_mean=1.4510 m3/s | Q_obs=13.728 mm/an
+[OBS b_s_jabeur] A_grarea=3130.55 km2 | Q_mean=2.2514 m3/s | Q_obs=22.679 mm/an
+[OBS b_a_loudah] A_grarea=695.85 km2 | Q_mean=0.0659 m3/s | Q_obs=2.987 mm/an
+[OK] Écrit : /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase4_bouregreg_et_check_2019.csv (39 lignes) en 105.9s
+[OK] Écrit : /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase4_bouregreg_et_check_2019_report.md

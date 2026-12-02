@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/30_bouregreg_gleam_et_and_obs_balance_2019.py", line 479, in <module>
+    main()
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/30_bouregreg_gleam_et_and_obs_balance_2019.py", line 189, in main
+    entries, a_tot_sph = build_gleam_basin_weights(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/30_bouregreg_gleam_et_and_obs_balance_2019.py", line 130, in build_gleam_basin_weights
+    assert rel_err < 1e-9, f"Conservation d'aire d'intersection non vérifiée : rel_err={rel_err:.3e}"
+           ^^^^^^^^^^^^^^
+AssertionError: Conservation d'aire d'intersection non vérifiée : rel_err=3.052e-05
