@@ -1,0 +1,4 @@
+/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/25_phase4_corrected_ascat_gleam.py:326: RuntimeWarning: invalid value encountered in divide
+  r_pix = np.where((nvd >= 2) & (denom > 0), np.nanmean(dm * do, axis=0) / denom, np.nan)
+/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/25_phase4_corrected_ascat_gleam.py:339: RuntimeWarning: invalid value encountered in divide
+  r_anom_pix = np.where((nvd >= 3) & (denom_a > 0), np.nanmean(anom_m * anom_o, axis=0) / denom_a, np.nan)

@@ -1,0 +1,31 @@
+/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/25_phase4_corrected_ascat_gleam.py:123: RuntimeWarning: Mean of empty slice
+  mean_m = np.nanmean(mm, axis=0)
+/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/25_phase4_corrected_ascat_gleam.py:124: RuntimeWarning: Mean of empty slice
+  mean_o = np.nanmean(mo, axis=0)
+/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/25_phase4_corrected_ascat_gleam.py:127: RuntimeWarning: Mean of empty slice
+  cov = np.nanmean(dm * do, axis=0)
+/home/mohammad.elaabaribao/.conda/envs/smap-xai-audit/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/25_phase4_corrected_ascat_gleam.py:131: RuntimeWarning: invalid value encountered in divide
+  r_map = np.where((n_valid >= 2) & (denom > 0), cov / denom, np.nan)
+/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/25_phase4_corrected_ascat_gleam.py:326: RuntimeWarning: invalid value encountered in divide
+  r_pix = np.where((nvd >= 2) & (denom > 0), np.nanmean(dm * do, axis=0) / denom, np.nan)
+/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/25_phase4_corrected_ascat_gleam.py:339: RuntimeWarning: invalid value encountered in divide
+  r_anom_pix = np.where((nvd >= 3) & (denom_a > 0), np.nanmean(anom_m * anom_o, axis=0) / denom_a, np.nan)
+/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/25_phase4_corrected_ascat_gleam.py:123: RuntimeWarning: Mean of empty slice
+  mean_m = np.nanmean(mm, axis=0)
+/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/25_phase4_corrected_ascat_gleam.py:124: RuntimeWarning: Mean of empty slice
+  mean_o = np.nanmean(mo, axis=0)
+/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/25_phase4_corrected_ascat_gleam.py:127: RuntimeWarning: Mean of empty slice
+  cov = np.nanmean(dm * do, axis=0)
+/home/mohammad.elaabaribao/.conda/envs/smap-xai-audit/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/25_phase4_corrected_ascat_gleam.py:131: RuntimeWarning: invalid value encountered in divide
+  r_map = np.where((n_valid >= 2) & (denom > 0), cov / denom, np.nan)
+Traceback (most recent call last):
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/25_phase4_corrected_ascat_gleam.py", line 571, in <module>
+    main()
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/25_phase4_corrected_ascat_gleam.py", line 466, in main
+    assert err < 1e-6, f"Assertion ASCAT paired échouée ({run_name} {pname}): {med_r} vs {ref_val} (err={err:.3e})"
+           ^^^^^^^^^^
+AssertionError: Assertion ASCAT paired échouée (DA_nocdf MAM): 0.6788049165626541 vs 0.6267674116900372 (err=5.204e-02)

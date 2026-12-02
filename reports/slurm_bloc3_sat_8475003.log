@@ -1,0 +1,7 @@
+=== START Wed Dec  2 06:58:00 +01 2026 | JOB 8475003 | NODE slurm-compute-h21a5-u7-svn2 ===
+[CHECK GLEAM] Version=4.3a, grid=(365, 62, 92), dlat=0.100, dlon=0.100, max_diff_vs_raw=0.0e+00
+[INFO] Audit des fichiers bruts ASCAT 2019...
+[OK] Écrit : /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase4_ascat_raw_audit_2019.csv
+[INFO] Chargement LIS_HIST 2019 : OL_p1
+[INFO] Chargement LIS_HIST 2019 : ENS_OL_2019
+[INFO] Chargement LIS_HIST 2019 : DA_nocdf

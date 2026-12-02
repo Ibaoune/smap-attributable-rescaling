@@ -1,0 +1,10 @@
+=== START Wed Dec  2 07:26:57 +01 2026 | JOB 8475031 | NODE slurm-compute-h21a8-u3-svn2 ===
+[CHECK GLEAM] Version=4.3a, grid=(365, 62, 92), dlat=0.100, dlon=0.100, max_diff=0.0e+00
+[INFO] Chargement Evap_tavg 2019 : OL_p1
+[INFO] Chargement Evap_tavg 2019 : ENS_OL_2019
+[INFO] Chargement Evap_tavg 2019 : DA_nocdf
+[INFO] Chargement Evap_tavg 2019 : DA_cdftrain
+[INFO] Chargement Evap_tavg 2019 : DA_v2
+[OK] Écrit : /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase4_gleam_native_2019.csv (25 lignes) en 91.3s
+[OK] Écrit : /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase4_corrected_satellites_report.md
+=== END Wed Dec  2 07:28:32 +01 2026 ===

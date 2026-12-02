@@ -1,0 +1,3 @@
+=== START Wed Dec  2 01:08:53 +01 2026 | JOB 8473313 | NODE slurm-compute-h21d5-u14-svn3 ===
+[CHECK GLEAM] Version=4.3a, grid=(365, 62, 92), dlat=0.100, dlon=0.100, max_diff_vs_raw=0.0e+00
+[INFO] Audit des fichiers bruts ASCAT 2019...
