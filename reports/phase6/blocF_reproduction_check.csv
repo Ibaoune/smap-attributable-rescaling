@@ -1,0 +1,5 @@
+reference_csv,run,period,metric,recalculated,reference,abs_diff,tolerance,passed
+reports/phase4_closure_diagnostics_2019.csv,OL_p1,Annuel_2019,R_mm,4.8479661195735275,4.847966119573528,8.881784197001252e-16,1e-06,True
+reports/phase4_closure_diagnostics_2019.csv,ENS_OL_2019,Annuel_2019,R_mm,69.46618894163419,69.4661889416351,9.094947017729282e-13,1e-06,True
+reports/phase4_closure_diagnostics_2019.csv,ENS_OL_2019,2019-01,R_mm,4.209326041758715,4.209326041758715,0.0,1e-06,True
+reports/phase4_closure_diagnostics_2019.csv,ENS_OL_nostpert_201901,2019-01,R_mm,0.33173240653819924,0.3317324065381992,5.551115123125783e-17,1e-06,True

@@ -1,0 +1,5 @@
+[INFO] Parsed pert bounds from /home/mohammad.elaabaribao/lustre/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/NoahMP_Morocco/data/pert_package/noahmp_sm_attribs.txt: {1: (0.01, 0.55), 2: (0.01, 0.55), 3: (0.01, 0.55), 4: (0.01, 0.55)}
+[INFO] Parsed Noah-MP setsoilm bounds: MIN_THRESHOLD=0.02, margin=0.02
+[INFO] SMCMAX vs static_predictors.nc soil_sat max_abs_diff = 1.454e-08
+[ASSERT OK] Bloc F reproduction passed (< 1e-06): max_diff=9.095e-13
+[DONE] Phase 6 Bloc F completed cleanly. Outputs in /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase6
