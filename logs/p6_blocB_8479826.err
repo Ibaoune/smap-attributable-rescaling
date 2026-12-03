@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/home/mohammad.elaabaribao/.conda/envs/smap-xai-audit/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 3641, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 168, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 197, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7668, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7676, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'lat'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/34_phase6_blocB_bouregreg_increments.py", line 993, in <module>
+    main()
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/34_phase6_blocB_bouregreg_increments.py", line 852, in main
+    lat_st = float(df_stations.loc[sid, "lat"])
+                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/mohammad.elaabaribao/.conda/envs/smap-xai-audit/lib/python3.11/site-packages/pandas/core/indexing.py", line 1199, in __getitem__
+    return self.obj._get_value(*key, takeable=self._takeable)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammad.elaabaribao/.conda/envs/smap-xai-audit/lib/python3.11/site-packages/pandas/core/frame.py", line 4489, in _get_value
+    series = self._get_item(col)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammad.elaabaribao/.conda/envs/smap-xai-audit/lib/python3.11/site-packages/pandas/core/frame.py", line 4969, in _get_item
+    loc = self.columns.get_loc(item)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mohammad.elaabaribao/.conda/envs/smap-xai-audit/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 3648, in get_loc
+    raise KeyError(key) from err
+KeyError: 'lat'

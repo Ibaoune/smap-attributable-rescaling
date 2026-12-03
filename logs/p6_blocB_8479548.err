@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/34_phase6_blocB_bouregreg_increments.py", line 993, in <module>
+    main()
+  File "/srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/scripts/34_phase6_blocB_bouregreg_increments.py", line 399, in main
+    f"{pilot_year}-01-01": bw22.read_rst_zone_means(bw22.INIT_RST_ENS, n_land, n_ensem, thicknesses, zone_weights),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'applied_water_bouregreg' has no attribute 'read_rst_zone_means'
