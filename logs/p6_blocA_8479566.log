@@ -1,0 +1,8 @@
+
+[INFO] === Processing year 2020 (post_hoc_unsealed_2020) ===
+[ASSERT OK] Bloc A 2020 Pop3 & Pop4 reproduction passed (< 1e-06): max_diff=5.038e-09 across 90 checks.
+[OK] Year 2020 completed in 210.5s
+
+[INFO] === Processing year 2019 (validation_2019) ===
+[OK] Year 2019 completed in 186.3s
+[DONE] Phase 6 Bloc A completed cleanly in 406.0s. Outputs in /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase6
