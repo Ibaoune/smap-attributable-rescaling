@@ -1,0 +1,6 @@
+[ASSERT OK] DA_v2: n_obs=2003922, mean_forecast_var=0.00245826 (diff=9.194e-17)
+[ASSERT OK] DA_nocdf: n_obs=1410793, mean_forecast_var=0.00232287 (diff=3.903e-17)
+[ASSERT OK] DA_cdftrain: n_obs=2028758, mean_forecast_var=0.00247808 (diff=6.852e-17)
+[OK] Written CSV: /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase6/blocE2_forecast_var_check.csv (113 rows)
+[OK] Written MD: /srv/lustre01/project/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/smap-attributable-rescaling/reports/phase6/blocE2_forecast_var_check.md
+[DONE] Bloc E2 forecast_var verification completed cleanly.
