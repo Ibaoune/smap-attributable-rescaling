@@ -50,3 +50,17 @@ experiments/da_v2/restarts/
 experiments/da_v2/*/logs/
 experiments/da_v2/*/run/
 experiments/da_v2/archive_filelist_bug/
+
+# Slurm error logs in reports, rendered sub-figures, models, NetCDF/pixel caches & scratch
+reports/*.err
+figures/**/*.png
+figures/**/*.pdf
+figures/**/*.svg
+models/*.json
+reports/**/*.nc
+reports/**/p3_note_spatial_tradeoff_2020_pixel_metrics.csv
+scratch_*.py
+
+# ABH-restricted hydrology diagnostics (Class B / precautionary)
+reports/phase5_blocC_*
+docs/P3_final_manuscript_facts.md

@@ -1,0 +1,148 @@
+P3 Final Audit Raw Digest (2026-12-03T18:26:51.147299)
+
+=== SECTION A SUMMARY ===
+
+--- OL_p1 ---
+  surf files: 1827 (2019: 366), first=LIS_HIST_201601020000.d01.nc, last=LIS_HIST_202101010000.d01.nc
+  surf dims seen 2019: [[['north_south', 'east_west'], [121, 181], ['north_south', 'east_west'], [121, 181]]]
+  surf 2019 stats: {'n_masked_qs_sample': 5871, 'n_neg_qs_land': 0, 'n_neg_qsb_land': 0, 'n_nan_qs_land': 0, 'n_nan_qsb_land': 0, 'min_qs_valid': 0.0, 'max_qs_valid': 0.0007209941395558417, 'min_qsb_valid': 2.2957753753605203e-10, 'max_qsb_valid': 1.2377557141007856e-05}
+  remap files: 1828, first=LIS_HIST_201601020000.d01.nc, last=LIS_HIST_202101020000.d01.nc
+  routing files: 1827, first=LIS_HIST_201601020000.d01.nc, last=LIS_HIST_202101010000.d01.nc
+  terminal file: {'term_a_path': '/home/mohammad.elaabaribao/lustre/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/NoahMP_Morocco/experiments/NorthMor/routing/runoff_remap_180x120/OPL_noirr_2016_2020/SURFACEMODEL/202101/LIS_HIST_202101010000.d01.nc', 'term_a_exists': True, 'term_b_path': '/home/mohammad.elaabaribao/lustre/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/NoahMP_Morocco/experiments/NorthMor/routing/runoff_remap_180x120/OPL_noirr_2016_2020/SURFACEMODEL/202101/LIS_HIST_202101020000.d01.nc', 'term_b_exists': True, 'identical_sha256': True}
+  remap checks (first 2): [{'date': '201901020000', 'surf_shape_qs': [121, 181], 'remap_shape_qs': [120, 180], 'surf_time': [0.0, 'minutes since 2019-01-02 00:00:00'], 'remap_time': [0.0, 'minutes since 2019-01-02 00:00:00'], 'remap_qs_masked_cnt': 0, 'remap_qsb_masked_cnt': 0, 'remap_qs_eq_m9999': 0, 'remap_qsb_eq_m9999': 0, 'remap_qs_lt0_excl_fill': 0, 'remap_qsb_lt0_excl_fill': 0, 'remap_qs_nan': 0, 'remap_qsb_nan': 0, 'max_diff_qs_vs_mean_filled0': 0.0, 'max_diff_qs_vs_idx0_filled0': 0.0, 'max_diff_qs_vs_mean_script_masked': 0.0, 'max_diff_qsb_vs_mean_filled0': 0.0, 'max_diff_qsb_vs_idx0_filled0': 0.0, 'max_diff_qsb_vs_mean_script_masked': 0.0, 'diff_mean_vs_idx0_surf_qs': 0.0, 'diff_mean_vs_idx0_surf_qsb': 0.0}, {'date': '201903150000', 'surf_shape_qs': [121, 181], 'remap_shape_qs': [120, 180], 'surf_time': [0.0, 'minutes since 2019-03-15 00:00:00'], 'remap_time': [0.0, 'minutes since 2019-03-15 00:00:00'], 'remap_qs_masked_cnt': 0, 'remap_qsb_masked_cnt': 0, 'remap_qs_eq_m9999': 0, 'remap_qsb_eq_m9999': 0, 'remap_qs_lt0_excl_fill': 0, 'remap_qsb_lt0_excl_fill': 0, 'remap_qs_nan': 0, 'remap_qsb_nan': 0, 'max_diff_qs_vs_mean_filled0': 0.0, 'max_diff_qs_vs_idx0_filled0': 0.0, 'max_diff_qs_vs_mean_script_masked': 0.0, 'max_diff_qsb_vs_mean_filled0': 0.0, 'max_diff_qsb_vs_idx0_filled0': 0.0, 'max_diff_qsb_vs_mean_script_masked': 0.0, 'diff_mean_vs_idx0_surf_qs': 0.0, 'diff_mean_vs_idx0_surf_qsb': 0.0}]
+  lis cfg excerpt: {}
+
+--- ENS_OL_2019 ---
+  surf files: 365 (2019: 365), first=LIS_HIST_201901020000.d01.nc, last=LIS_HIST_202001010000.d01.nc
+  surf dims seen 2019: [[['north_south', 'east_west'], [121, 181], ['north_south', 'east_west'], [121, 181]]]
+  surf 2019 stats: {'n_masked_qs_sample': 5871, 'n_neg_qs_land': 0, 'n_neg_qsb_land': 0, 'n_nan_qs_land': 0, 'n_nan_qsb_land': 0, 'min_qs_valid': 0.0, 'max_qs_valid': 0.000734252214897424, 'min_qsb_valid': 2.8817467856434575e-10, 'max_qsb_valid': 6.43650782876648e-05}
+  remap files: 366, first=LIS_HIST_201901020000.d01.nc, last=LIS_HIST_202001020000.d01.nc
+  routing files: 365, first=LIS_HIST_201901020000.d01.nc, last=LIS_HIST_202001010000.d01.nc
+  terminal file: {'term_a_path': '/home/mohammad.elaabaribao/lustre/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/NoahMP_Morocco/experiments/NorthMor/routing/runoff_remap_180x120/ENS_OL_2019/SURFACEMODEL/202001/LIS_HIST_202001010000.d01.nc', 'term_a_exists': True, 'term_b_path': '/home/mohammad.elaabaribao/lustre/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/NoahMP_Morocco/experiments/NorthMor/routing/runoff_remap_180x120/ENS_OL_2019/SURFACEMODEL/202001/LIS_HIST_202001020000.d01.nc', 'term_b_exists': True, 'identical_sha256': True}
+  remap checks (first 2): [{'date': '201901020000', 'surf_shape_qs': [121, 181], 'remap_shape_qs': [120, 180], 'surf_time': [0.0, 'minutes since 2019-01-02 00:00:00'], 'remap_time': [0.0, 'minutes since 2019-01-02 00:00:00'], 'remap_qs_masked_cnt': 0, 'remap_qsb_masked_cnt': 0, 'remap_qs_eq_m9999': 0, 'remap_qsb_eq_m9999': 0, 'remap_qs_lt0_excl_fill': 0, 'remap_qsb_lt0_excl_fill': 0, 'remap_qs_nan': 0, 'remap_qsb_nan': 0, 'max_diff_qs_vs_mean_filled0': 0.0, 'max_diff_qs_vs_idx0_filled0': 0.0, 'max_diff_qs_vs_mean_script_masked': 0.0, 'max_diff_qsb_vs_mean_filled0': 0.0, 'max_diff_qsb_vs_idx0_filled0': 0.0, 'max_diff_qsb_vs_mean_script_masked': 0.0, 'diff_mean_vs_idx0_surf_qs': 0.0, 'diff_mean_vs_idx0_surf_qsb': 0.0}, {'date': '201903150000', 'surf_shape_qs': [121, 181], 'remap_shape_qs': [120, 180], 'surf_time': [0.0, 'minutes since 2019-03-15 00:00:00'], 'remap_time': [0.0, 'minutes since 2019-03-15 00:00:00'], 'remap_qs_masked_cnt': 0, 'remap_qsb_masked_cnt': 0, 'remap_qs_eq_m9999': 0, 'remap_qsb_eq_m9999': 0, 'remap_qs_lt0_excl_fill': 0, 'remap_qsb_lt0_excl_fill': 0, 'remap_qs_nan': 0, 'remap_qsb_nan': 0, 'max_diff_qs_vs_mean_filled0': 0.0, 'max_diff_qs_vs_idx0_filled0': 0.0, 'max_diff_qs_vs_mean_script_masked': 0.0, 'max_diff_qsb_vs_mean_filled0': 0.0, 'max_diff_qsb_vs_idx0_filled0': 0.0, 'max_diff_qsb_vs_mean_script_masked': 0.0, 'diff_mean_vs_idx0_surf_qs': 0.0, 'diff_mean_vs_idx0_surf_qsb': 0.0}]
+  lis cfg excerpt: {}
+
+--- DA_nocdf_2019 ---
+  surf files: 365 (2019: 365), first=LIS_HIST_201901020000.d01.nc, last=LIS_HIST_202001010000.d01.nc
+  surf dims seen 2019: [[['north_south', 'east_west'], [121, 181], ['north_south', 'east_west'], [121, 181]]]
+  surf 2019 stats: {'n_masked_qs_sample': 5871, 'n_neg_qs_land': 0, 'n_neg_qsb_land': 0, 'n_nan_qs_land': 0, 'n_nan_qsb_land': 0, 'min_qs_valid': 0.0, 'max_qs_valid': 0.000734252214897424, 'min_qsb_valid': 2.5140386994415564e-10, 'max_qsb_valid': 0.0001293238456128165}
+  remap files: 366, first=LIS_HIST_201901020000.d01.nc, last=LIS_HIST_202001020000.d01.nc
+  routing files: 365, first=LIS_HIST_201901020000.d01.nc, last=LIS_HIST_202001010000.d01.nc
+  terminal file: {'term_a_path': '/home/mohammad.elaabaribao/lustre/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/NoahMP_Morocco/experiments/NorthMor/routing/runoff_remap_180x120/DA_nocdf_2019/SURFACEMODEL/202001/LIS_HIST_202001010000.d01.nc', 'term_a_exists': True, 'term_b_path': '/home/mohammad.elaabaribao/lustre/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/NoahMP_Morocco/experiments/NorthMor/routing/runoff_remap_180x120/DA_nocdf_2019/SURFACEMODEL/202001/LIS_HIST_202001020000.d01.nc', 'term_b_exists': True, 'identical_sha256': True}
+  remap checks (first 2): [{'date': '201901020000', 'surf_shape_qs': [121, 181], 'remap_shape_qs': [120, 180], 'surf_time': [0.0, 'minutes since 2019-01-02 00:00:00'], 'remap_time': [0.0, 'minutes since 2019-01-02 00:00:00'], 'remap_qs_masked_cnt': 0, 'remap_qsb_masked_cnt': 0, 'remap_qs_eq_m9999': 0, 'remap_qsb_eq_m9999': 0, 'remap_qs_lt0_excl_fill': 0, 'remap_qsb_lt0_excl_fill': 0, 'remap_qs_nan': 0, 'remap_qsb_nan': 0, 'max_diff_qs_vs_mean_filled0': 0.0, 'max_diff_qs_vs_idx0_filled0': 0.0, 'max_diff_qs_vs_mean_script_masked': 0.0, 'max_diff_qsb_vs_mean_filled0': 0.0, 'max_diff_qsb_vs_idx0_filled0': 0.0, 'max_diff_qsb_vs_mean_script_masked': 0.0, 'diff_mean_vs_idx0_surf_qs': 0.0, 'diff_mean_vs_idx0_surf_qsb': 0.0}, {'date': '201903150000', 'surf_shape_qs': [121, 181], 'remap_shape_qs': [120, 180], 'surf_time': [0.0, 'minutes since 2019-03-15 00:00:00'], 'remap_time': [0.0, 'minutes since 2019-03-15 00:00:00'], 'remap_qs_masked_cnt': 0, 'remap_qsb_masked_cnt': 0, 'remap_qs_eq_m9999': 0, 'remap_qsb_eq_m9999': 0, 'remap_qs_lt0_excl_fill': 0, 'remap_qsb_lt0_excl_fill': 0, 'remap_qs_nan': 0, 'remap_qsb_nan': 0, 'max_diff_qs_vs_mean_filled0': 0.0, 'max_diff_qs_vs_idx0_filled0': 0.0, 'max_diff_qs_vs_mean_script_masked': 0.0, 'max_diff_qsb_vs_mean_filled0': 0.0, 'max_diff_qsb_vs_idx0_filled0': 0.0, 'max_diff_qsb_vs_mean_script_masked': 0.0, 'diff_mean_vs_idx0_surf_qs': 0.0, 'diff_mean_vs_idx0_surf_qsb': 0.0}]
+  lis cfg excerpt: {}
+
+--- DA_cdftrain_2019 ---
+  surf files: 365 (2019: 365), first=LIS_HIST_201901020000.d01.nc, last=LIS_HIST_202001010000.d01.nc
+  surf dims seen 2019: [[['north_south', 'east_west'], [121, 181], ['north_south', 'east_west'], [121, 181]]]
+  surf 2019 stats: {'n_masked_qs_sample': 5871, 'n_neg_qs_land': 0, 'n_neg_qsb_land': 0, 'n_nan_qs_land': 0, 'n_nan_qsb_land': 0, 'min_qs_valid': 0.0, 'max_qs_valid': 0.000734252214897424, 'min_qsb_valid': 2.8566884968661554e-10, 'max_qsb_valid': 9.917464922182262e-05}
+  remap files: 366, first=LIS_HIST_201901020000.d01.nc, last=LIS_HIST_202001020000.d01.nc
+  routing files: 365, first=LIS_HIST_201901020000.d01.nc, last=LIS_HIST_202001010000.d01.nc
+  terminal file: {'term_a_path': '/home/mohammad.elaabaribao/lustre/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/NoahMP_Morocco/experiments/NorthMor/routing/runoff_remap_180x120/DA_cdftrain_2019/SURFACEMODEL/202001/LIS_HIST_202001010000.d01.nc', 'term_a_exists': True, 'term_b_path': '/home/mohammad.elaabaribao/lustre/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/NoahMP_Morocco/experiments/NorthMor/routing/runoff_remap_180x120/DA_cdftrain_2019/SURFACEMODEL/202001/LIS_HIST_202001020000.d01.nc', 'term_b_exists': True, 'identical_sha256': True}
+  remap checks (first 2): [{'date': '201901020000', 'surf_shape_qs': [121, 181], 'remap_shape_qs': [120, 180], 'surf_time': [0.0, 'minutes since 2019-01-02 00:00:00'], 'remap_time': [0.0, 'minutes since 2019-01-02 00:00:00'], 'remap_qs_masked_cnt': 0, 'remap_qsb_masked_cnt': 0, 'remap_qs_eq_m9999': 0, 'remap_qsb_eq_m9999': 0, 'remap_qs_lt0_excl_fill': 0, 'remap_qsb_lt0_excl_fill': 0, 'remap_qs_nan': 0, 'remap_qsb_nan': 0, 'max_diff_qs_vs_mean_filled0': 0.0, 'max_diff_qs_vs_idx0_filled0': 0.0, 'max_diff_qs_vs_mean_script_masked': 0.0, 'max_diff_qsb_vs_mean_filled0': 0.0, 'max_diff_qsb_vs_idx0_filled0': 0.0, 'max_diff_qsb_vs_mean_script_masked': 0.0, 'diff_mean_vs_idx0_surf_qs': 0.0, 'diff_mean_vs_idx0_surf_qsb': 0.0}, {'date': '201903150000', 'surf_shape_qs': [121, 181], 'remap_shape_qs': [120, 180], 'surf_time': [0.0, 'minutes since 2019-03-15 00:00:00'], 'remap_time': [0.0, 'minutes since 2019-03-15 00:00:00'], 'remap_qs_masked_cnt': 0, 'remap_qsb_masked_cnt': 0, 'remap_qs_eq_m9999': 0, 'remap_qsb_eq_m9999': 0, 'remap_qs_lt0_excl_fill': 0, 'remap_qsb_lt0_excl_fill': 0, 'remap_qs_nan': 0, 'remap_qsb_nan': 0, 'max_diff_qs_vs_mean_filled0': 0.0, 'max_diff_qs_vs_idx0_filled0': 0.0, 'max_diff_qs_vs_mean_script_masked': 0.0, 'max_diff_qsb_vs_mean_filled0': 0.0, 'max_diff_qsb_vs_idx0_filled0': 0.0, 'max_diff_qsb_vs_mean_script_masked': 0.0, 'diff_mean_vs_idx0_surf_qs': 0.0, 'diff_mean_vs_idx0_surf_qsb': 0.0}]
+  lis cfg excerpt: {}
+
+--- DA_v2_2019 ---
+  surf files: 365 (2019: 365), first=LIS_HIST_201901020000.d01.nc, last=LIS_HIST_202001010000.d01.nc
+  surf dims seen 2019: [[['north_south', 'east_west'], [121, 181], ['north_south', 'east_west'], [121, 181]]]
+  surf 2019 stats: {'n_masked_qs_sample': 5871, 'n_neg_qs_land': 0, 'n_neg_qsb_land': 0, 'n_nan_qs_land': 0, 'n_nan_qsb_land': 0, 'min_qs_valid': 0.0, 'max_qs_valid': 0.000734252214897424, 'min_qsb_valid': 2.59773313970868e-10, 'max_qsb_valid': 0.00010447057138662785}
+  remap files: 366, first=LIS_HIST_201901020000.d01.nc, last=LIS_HIST_202001020000.d01.nc
+  routing files: 365, first=LIS_HIST_201901020000.d01.nc, last=LIS_HIST_202001010000.d01.nc
+  terminal file: {'term_a_path': '/home/mohammad.elaabaribao/lustre/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/NoahMP_Morocco/experiments/NorthMor/routing/runoff_remap_180x120/DA_v2_2019/SURFACEMODEL/202001/LIS_HIST_202001010000.d01.nc', 'term_a_exists': True, 'term_b_path': '/home/mohammad.elaabaribao/lustre/empowermed-ahl6xm8o7mg/users/mohammad.elaabaribao/NoahMP_Morocco/experiments/NorthMor/routing/runoff_remap_180x120/DA_v2_2019/SURFACEMODEL/202001/LIS_HIST_202001020000.d01.nc', 'term_b_exists': True, 'identical_sha256': True}
+  remap checks (first 2): [{'date': '201901020000', 'surf_shape_qs': [121, 181], 'remap_shape_qs': [120, 180], 'surf_time': [0.0, 'minutes since 2019-01-02 00:00:00'], 'remap_time': [0.0, 'minutes since 2019-01-02 00:00:00'], 'remap_qs_masked_cnt': 0, 'remap_qsb_masked_cnt': 0, 'remap_qs_eq_m9999': 0, 'remap_qsb_eq_m9999': 0, 'remap_qs_lt0_excl_fill': 0, 'remap_qsb_lt0_excl_fill': 0, 'remap_qs_nan': 0, 'remap_qsb_nan': 0, 'max_diff_qs_vs_mean_filled0': 0.0, 'max_diff_qs_vs_idx0_filled0': 0.0, 'max_diff_qs_vs_mean_script_masked': 0.0, 'max_diff_qsb_vs_mean_filled0': 0.0, 'max_diff_qsb_vs_idx0_filled0': 0.0, 'max_diff_qsb_vs_mean_script_masked': 0.0, 'diff_mean_vs_idx0_surf_qs': 0.0, 'diff_mean_vs_idx0_surf_qsb': 0.0}, {'date': '201903150000', 'surf_shape_qs': [121, 181], 'remap_shape_qs': [120, 180], 'surf_time': [0.0, 'minutes since 2019-03-15 00:00:00'], 'remap_time': [0.0, 'minutes since 2019-03-15 00:00:00'], 'remap_qs_masked_cnt': 0, 'remap_qsb_masked_cnt': 0, 'remap_qs_eq_m9999': 0, 'remap_qsb_eq_m9999': 0, 'remap_qs_lt0_excl_fill': 0, 'remap_qsb_lt0_excl_fill': 0, 'remap_qs_nan': 0, 'remap_qsb_nan': 0, 'max_diff_qs_vs_mean_filled0': 0.0, 'max_diff_qs_vs_idx0_filled0': 0.0, 'max_diff_qs_vs_mean_script_masked': 0.0, 'max_diff_qsb_vs_mean_filled0': 0.0, 'max_diff_qsb_vs_idx0_filled0': 0.0, 'max_diff_qsb_vs_mean_script_masked': 0.0, 'diff_mean_vs_idx0_surf_qs': 0.0, 'diff_mean_vs_idx0_surf_qsb': 0.0}]
+  lis cfg excerpt: {}
+
+=== SECTION C SUMMARY ===
+{
+  "csv_ol_pct": 79.80142452654069,
+  "recomputed_ol_pct": 79.80142452654069,
+  "abs_diff_ol": 0.0,
+  "csv_smap_pct": 58.15654234686469,
+  "recomputed_smap_pct": 58.15654234686469,
+  "abs_diff_smap": 0.0,
+  "denominator_n_rows_pixel_day_pass": 1542688,
+  "numerator_ol_under_wlt": 1231087,
+  "numerator_smap_under_wlt": 897174,
+  "n_am_rows": 767233,
+  "n_pm_rows": 775455,
+  "n_unique_pixel_day_pairs": 1151849,
+  "n_unique_pixels": 14263,
+  "n_unique_dates": 132,
+  "n_possible_land_pixel_days_5x31": 2484650,
+  "n_nan_smap_sm": 0,
+  "n_nan_ssm_ol_daily": 0,
+  "n_qc_lis_combined_true_in_jul": 930230,
+  "n_qc_wilt_limit_diff_from_smap_under": 0,
+  "n_warmup_in_jul": 0,
+  "ol_pct_am_only": 79.97557456470199,
+  "ol_pct_pm_only": 79.62912096768994,
+  "smap_pct_am_only": 55.64059418716349,
+  "smap_pct_pm_only": 60.645814392840336,
+  "contrast_mean_of_pixel_fractions_ol": 79.81836685019358,
+  "contrast_mean_of_pixel_fractions_smap": 56.90463786413955,
+  "contrast_mean_of_daily_spatial_fractions_ol": 83.22732727713958,
+  "contrast_mean_of_daily_spatial_fractions_smap": 57.59384242239653,
+  "per_year": {
+    "2016": {
+      "n_rows": 364957,
+      "n_am": 178450,
+      "n_pm": 186507,
+      "n_ol_under": 286564,
+      "n_smap_under": 196537,
+      "ol_pct": 78.51993522524572,
+      "smap_pct": 53.852097644380024,
+      "n_unique_dates": 31,
+      "n_unique_pixels": 14250
+    },
+    "2017": {
+      "n_rows": 365649,
+      "n_am": 177646,
+      "n_pm": 188003,
+      "n_ol_under": 319270,
+      "n_smap_under": 236436,
+      "ol_pct": 87.31597789136576,
+      "smap_pct": 64.66201192947335,
+      "n_unique_dates": 31,
+      "n_unique_pixels": 14241
+    },
+    "2018": {
+      "n_rows": 361884,
+      "n_am": 183782,
+      "n_pm": 178102,
+      "n_ol_under": 298812,
+      "n_smap_under": 224023,
+      "ol_pct": 82.57121066419073,
+      "smap_pct": 61.904643476915254,
+      "n_unique_dates": 31,
+      "n_unique_pixels": 14243
+    },
+    "2019": {
+      "n_rows": 94847,
+      "n_am": 47517,
+      "n_pm": 47330,
+      "n_ol_under": 61261,
+      "n_smap_under": 53659,
+      "ol_pct": 64.58928590255886,
+      "smap_pct": 56.574272248990475,
+      "n_unique_dates": 8,
+      "n_unique_pixels": 14234
+    },
+    "2020": {
+      "n_rows": 355351,
+      "n_am": 179838,
+      "n_pm": 175513,
+      "n_ol_under": 265180,
+      "n_smap_under": 186519,
+      "ol_pct": 74.62480758461354,
+      "smap_pct": 52.48866613573622,
+      "n_unique_dates": 31,
+      "n_unique_pixels": 14246
+    }
+  }
+}
+
+=== SECTION D SUMMARY ===
+main: 66 features, 300 trees
+ml_nostate: 56 features, 300 trees
+all_66_feature_ranges_match_booster: False
+mismatches: [{'booster_idx': 41, 'booster_name': 'Column_41', 'feature_name': 'surface_temperature', 'group': 'removable', 'in_v2_correction': True, 'in_ml_nostate': True, 'booster_feature_info': '[274.76968383789062:320.70053100585938]', 'train_min': 274.7696838378906, 'train_max': 320.8656921386719, 'range_matches_booster': False, 'train_nan_count': 0, 'all_2016_2020_nan_count': 0, 'booster_splits': 935, 'booster_gain': 1091.1613209303468}, {'booster_idx': 44, 'booster_name': 'Column_44', 'feature_name': 'vegetation_opacity', 'group': 'removable', 'in_v2_correction': True, 'in_ml_nostate': True, 'booster_feature_info': '[-7.2759576141834259e-12:0.44507285952568054]', 'train_min': -1.0913936421275139e-11, 'train_max': 0.47787708044052124, 'range_matches_booster': False, 'train_nan_count': 0, 'all_2016_2020_nan_count': 0, 'booster_splits': 834, 'booster_gain': 686.3468660824001}, {'booster_idx': 45, 'booster_name': 'Column_45', 'feature_name': 'vegetation_water_content', 'group': 'removable', 'in_v2_correction': True, 'in_ml_nostate': True, 'booster_feature_info': '[0:3.3085639476776123]', 'train_min': 0.0, 'train_max': 3.3166868686676025, 'range_matches_booster': False, 'train_nan_count': 0, 'all_2016_2020_nan_count': 0, 'booster_splits': 1208, 'booster_gain': 1733.7728116326034}, {'booster_idx': 48, 'booster_name': 'Column_48', 'feature_name': 'delta_precip_imerg_mswep', 'group': 'retained', 'in_v2_correction': False, 'in_ml_nostate': True, 'booster_feature_info': '[-53.088958740234375:52.106605529785156]', 'train_min': -63.360843658447266, 'train_max': 58.282691955566406, 'range_matches_booster': False, 'train_nan_count': 0, 'all_2016_2020_nan_count': 0, 'booster_splits': 448, 'booster_gain': 375.39140051044524}, {'booster_idx': 49, 'booster_name': 'Column_49', 'feature_name': 'precip_mswep', 'group': 'retained', 'in_v2_correction': False, 'in_ml_nostate': True, 'booster_feature_info': '[0:61.75]', 'train_min': 0.0, 'train_max': 86.875, 'range_matches_booster': False, 'train_nan_count': 0, 'all_2016_2020_nan_count': 0, 'booster_splits': 721, 'booster_gain': 658.3892264701426}, {'booster_idx': 50, 'booster_name': 'Column_50', 'feature_name': 'precip_1d_sum', 'group': 'retained', 'in_v2_correction': False, 'in_ml_nostate': True, 'booster_feature_info': '[0:67.814010620117188]', 'train_min': 0.0, 'train_max': 93.9884033203125, 'range_matches_booster': False, 'train_nan_count': 2991, 'all_2016_2020_nan_count': 23613, 'booster_splits': 388, 'booster_gain': 175.98023316077888}, {'booster_idx': 52, 'booster_name': 'Column_52', 'feature_name': 'precip_7d_sum', 'group': 'retained', 'in_v2_correction': False, 'in_ml_nostate': True, 'booster_feature_info': '[0:207.00047302246094]', 'train_min': 0.0, 'train_max': 211.29061889648438, 'range_matches_booster': False, 'train_nan_count': 9507, 'all_2016_2020_nan_count': 76633, 'booster_splits': 481, 'booster_gain': 374.39080238342285}, {'booster_idx': 53, 'booster_name': 'Column_53', 'feature_name': 'days_since_rain_gt_1mm', 'group': 'retained', 'in_v2_correction': False, 'in_ml_nostate': True, 'booster_feature_info': '[0:271]', 'train_min': 0.0, 'train_max': 325.0, 'range_matches_booster': False, 'train_nan_count': 2991, 'all_2016_2020_nan_count': 23613, 'booster_splits': 317, 'booster_gain': 215.09206126444042}, {'booster_idx': 56, 'booster_name': 'Column_56', 'feature_name': 'ssm_lag1', 'group': 'context_representation', 'in_v2_correction': True, 'in_ml_nostate': False, 'booster_feature_info': '[0.007741082925349474:0.43921896815299988]', 'train_min': 0.007712122052907944, 'train_max': 0.44321465492248535, 'range_matches_booster': False, 'train_nan_count': 0, 'all_2016_2020_nan_count': 0, 'booster_splits': 756, 'booster_gain': 19022.264805184677}, {'booster_idx': 57, 'booster_name': 'Column_57', 'feature_name': 'ssm_rel_wilt_ref_lag1', 'group': 'context_representation', 'in_v2_correction': True, 'in_ml_nostate': False, 'booster_feature_info': '[0:1.1143217086791992]', 'train_min': 0.0, 'train_max': 1.126468539237976, 'range_matches_booster': False, 'train_nan_count': 0, 'all_2016_2020_nan_count': 0, 'booster_splits': 605, 'booster_gain': 3273.3445176407695}, {'booster_idx': 58, 'booster_name': 'Column_58', 'feature_name': 'sm_layer2_lag1', 'group': 'context_process', 'in_v2_correction': False, 'in_ml_nostate': False, 'booster_feature_info': '[0.06812044233083725:0.44181081652641296]', 'train_min': 0.0679246261715889, 'train_max': 0.4438038170337677, 'range_matches_booster': False, 'train_nan_count': 0, 'all_2016_2020_nan_count': 0, 'booster_splits': 208, 'booster_gain': 88.43335645645857}, {'booster_idx': 59, 'booster_name': 'Column_59', 'feature_name': 'sm_layer3_lag1', 'group': 'context_process', 'in_v2_correction': False, 'in_ml_nostate': False, 'booster_feature_info': '[0.066225700080394745:0.43711641430854797]', 'train_min': 0.06591243296861649, 'train_max': 0.44322165846824646, 'range_matches_booster': False, 'train_nan_count': 0, 'all_2016_2020_nan_count': 0, 'booster_splits': 377, 'booster_gain': 1216.3072340488434}, {'booster_idx': 60, 'booster_name': 'Column_60', 'feature_name': 'sm_layer4_lag1', 'group': 'context_process', 'in_v2_correction': False, 'in_ml_nostate': False, 'booster_feature_info': '[0.075196109712123871:0.42936953902244568]', 'train_min': 0.07291421294212341, 'train_max': 0.43784812092781067, 'range_matches_booster': False, 'train_nan_count': 0, 'all_2016_2020_nan_count': 0, 'booster_splits': 470, 'booster_gain': 795.278177741915}, {'booster_idx': 61, 'booster_name': 'Column_61', 'feature_name': 'rzsm_lag1', 'group': 'context_process', 'in_v2_correction': False, 'in_ml_nostate': False, 'booster_feature_info': '[0.067254573106765747:0.43873500823974609]', 'train_min': 0.06636779010295868, 'train_max': 0.4431348145008087, 'range_matches_booster': False, 'train_nan_count': 0, 'all_2016_2020_nan_count': 0, 'booster_splits': 261, 'booster_gain': 341.3390121385455}, {'booster_idx': 62, 'booster_name': 'Column_62', 'feature_name': 'et_lag1', 'group': 'context_process', 'in_v2_correction': False, 'in_ml_nostate': False, 'booster_feature_info': '[-0.21470740437507629:7.8075485229492188]', 'train_min': -0.29648900032043457, 'train_max': 7.996470928192139, 'range_matches_booster': False, 'train_nan_count': 0, 'all_2016_2020_nan_count': 0, 'booster_splits': 683, 'booster_gain': 352.7686792705208}, {'booster_idx': 64, 'booster_name': 'Column_64', 'feature_name': 'baseflow_lag1', 'group': 'context_process', 'in_v2_correction': False, 'in_ml_nostate': False, 'booster_feature_info': '[4.1192473872797564e-05:3.2775630950927734]', 'train_min': 3.375186133780517e-05, 'train_max': 5.366596698760986, 'range_matches_booster': False, 'train_nan_count': 0, 'all_2016_2020_nan_count': 0, 'booster_splits': 513, 'booster_gain': 319.4512255638838}, {'booster_idx': 65, 'booster_name': 'Column_65', 'feature_name': 'lai_lag1', 'group': 'context_process', 'in_v2_correction': False, 'in_ml_nostate': False, 'booster_feature_info': '[0:3.9896249771118164]', 'train_min': 0.0, 'train_max': 3.996623992919922, 'range_matches_booster': False, 'train_nan_count': 0, 'all_2016_2020_nan_count': 0, 'booster_splits': 436, 'booster_gain': 1742.485451709479}]
